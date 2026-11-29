@@ -6,7 +6,7 @@ import { getFirestore } from "https://www.gstatic.com/firebasejs/12.6.0/firebase
 
 // Konfigurasi Firebase Web App
 const firebaseConfig = {
-  apiKey: "AIzaSyDzNyt7CfsYHwVpLBkueSVrJIUdKtMLBp4",
+  apiKey: "API_KEY",
   authDomain: "sipjut.firebaseapp.com",
   projectId: "sipjut",
   storageBucket: "sipjut.firebasestorage.app",
