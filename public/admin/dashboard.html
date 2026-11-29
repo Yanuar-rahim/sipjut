@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2563eb" />
+
+    <title>Dashboard Admin - SIPJUT</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+      }
+
+      .sidebar {
+        transition: transform 0.3s ease;
+      }
+
+      .nav-link {
+        transition: all 0.2s ease;
+      }
+
+      .nav-link:hover {
+        background: #eff6ff;
+        color: #2563eb;
+      }
+
+      .nav-link.active {
+        background: #2563eb;
+        color: white;
+      }
+
+      .nav-link.active svg {
+        color: white;
+      }
+
+      .stat-card {
+        transition: all 0.2s ease;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      }
+
+      @media (max-width: 767px) {
+        .sidebar {
+          transform: translateX(-100%);
+        }
+
+        .sidebar.open {
+          transform: translateX(0);
+        }
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen bg-slate-50 text-slate-800">
+    <!-- SIDEBAR OVERLAY MOBILE -->
+    <div
+      id="sidebar-overlay"
+      class="fixed inset-0 z-40 hidden bg-slate-950/40 md:hidden"
+    ></div>
+
+    <!-- SIDEBAR -->
+    <aside
+      id="sidebar"
+      class="sidebar fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-slate-200 bg-white md:translate-x-0"
+    >
+      <!-- LOGO -->
+      <div
+        class="flex h-[76px] items-center justify-between border-b border-slate-100 px-6"
+      >
+        <a href="dashboard.html" class="flex items-center gap-3">
+          <div
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-lg font-bold text-white"
+          >
+            S
+          </div>
+
+          <div>
+            <h1 class="text-xl font-bold text-blue-600">SIPJUT</h1>
+            <p class="text-[11px] text-slate-500">Administrator Panel</p>
+          </div>
+        </a>
+
+        <button
+          id="sidebar-close"
+          type="button"
+          class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 md:hidden"
+          aria-label="Tutup navigasi"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="m18 6-12 12M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- NAVIGATION -->
+      <div class="flex-1 overflow-y-auto px-4 py-6">
+        <p
+          class="mb-3 px-3 text-[10px] font-semibold uppercase tracking-widest text-slate-400"
+        >
+          Menu Utama
+        </p>
+
+        <nav class="space-y-1">
+          <a
+            href="dashboard.html"
+            class="nav-link active flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="3" width="7" height="9" rx="1" />
+              <rect x="14" y="3" width="7" height="5" rx="1" />
+              <rect x="14" y="12" width="7" height="9" rx="1" />
+              <rect x="3" y="16" width="7" height="5" rx="1" />
+            </svg>
+            Dashboard
+          </a>
+
+          <a
+            href="courses.html"
+            class="nav-link flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-slate-600"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path
+                d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"
+              />
+            </svg>
+            Data Mata Kuliah
+          </a>
+
+          <a
+            href="classes.html"
+            class="nav-link flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-slate-600"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 21h18" />
+              <path d="M5 21V7l8-4v18" />
+              <path d="M19 21V11l-6-4" />
+              <path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01" />
+            </svg>
+            Data Kelas
+          </a>
+
+          <a
+            href="periods.html"
+            class="nav-link flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-slate-600"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="4" width="18" height="17" rx="2" />
+              <path d="M16 2v4M8 2v4M3 10h18" />
+            </svg>
+            Periode Pengajuan
+          </a>
+
+          <a
+            href="submissions.html"
+            class="nav-link flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-slate-600"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"
+              />
+              <path d="M14 2v6h6M8 13h8M8 17h8" />
+            </svg>
+            Pengajuan Judul
+          </a>
+        </nav>
+
+        <p
+          class="mb-3 mt-8 px-3 text-[10px] font-semibold uppercase tracking-widest text-slate-400"
+        >
+          Lainnya
+        </p>
+
+        <nav class="space-y-1">
+          <a
+            href="reports.html"
+            class="nav-link flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-slate-600"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 3v18h18" />
+              <path d="m19 9-5 5-4-4-5 5" />
+            </svg>
+            Laporan
+          </a>
+        </nav>
+      </div>
+
+      <!-- SIDEBAR FOOTER -->
+      <div class="border-t border-slate-100 p-4">
+        <div class="rounded-xl bg-blue-50 p-4">
+          <p class="text-xs font-semibold text-blue-700">SIPJUT</p>
+          <p class="mt-1 text-[11px] leading-relaxed text-slate-500">
+            Laboratorium Teknik Informatika.
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="min-h-screen md:ml-72">
+      <!-- TOPBAR -->
+      <header
+        class="sticky top-0 z-30 flex h-[76px] items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-6 lg:px-8"
+      >
+        <div class="flex items-center gap-3">
+          <button
+            id="sidebar-toggle"
+            type="button"
+            class="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 md:hidden"
+            aria-label="Buka navigasi"
+            aria-expanded="false"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+
+          <div>
+            <h2 class="text-base font-semibold text-slate-900 sm:text-lg">
+              Dashboard
+            </h2>
+            <p class="hidden text-xs text-slate-500 sm:block">
+              Ringkasan informasi administrator
+            </p>
+          </div>
+        </div>
+
+        <!-- IDENTITAS ADMIN DAN LOGOUT -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="hidden text-right sm:block">
+            <p
+              id="header-admin-name"
+              class="text-xs font-semibold text-slate-800"
+            >
+              Memuat nama...
+            </p>
+
+            <p id="header-admin-email" class="mt-1 text-[11px] text-slate-500">
+              Memuat email...
+            </p>
+          </div>
+
+          <div
+            id="header-admin-avatar"
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100 font-semibold uppercase text-blue-700"
+          >
+            A
+          </div>
+
+          <!-- LOGOUT: IKON DI MOBILE, IKON + TEKS DI DESKTOP -->
+          <button
+            id="logout-button"
+            type="button"
+            aria-label="Logout"
+            title="Logout"
+            class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-red-200 text-red-600 transition hover:bg-red-50 sm:h-auto sm:w-auto sm:gap-2 sm:px-3 sm:py-2"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <path d="M16 17l5-5-5-5" />
+              <path d="M21 12H9" />
+            </svg>
+
+            <span class="hidden text-xs font-medium sm:inline"> Logout </span>
+          </button>
+        </div>
+      </header>
+
+      <!-- DASHBOARD CONTENT -->
+      <main class="mx-auto max-w-8xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        <!-- PAGE HEADING -->
+        <section
+          class="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
+        >
+          <div>
+            <h1 class="text-xl font-bold text-slate-900 sm:text-2xl">
+              Selamat Datang,
+              <span id="admin-name" class="text-blue-600">
+                Memeriksa akun...
+              </span>
+            </h1>
+
+            <p class="mt-2 text-sm text-slate-500">
+              Berikut ringkasan aktivitas sistem SIPJUT.
+            </p>
+
+            <p
+              id="admin-email"
+              class="mt-1 break-all text-xs text-slate-400"
+            ></p>
+          </div>
+
+          <div
+            class="inline-flex w-fit items-center gap-2 rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-xs font-medium text-green-700"
+          >
+            <span class="h-2 w-2 rounded-full bg-green-500"></span>
+            Admin Terverifikasi
+          </div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section>
+          <div class="mb-4">
+            <h3 class="text-sm font-semibold text-slate-900">
+              Ringkasan Pengajuan
+            </h3>
+
+            <p class="mt-1 text-xs text-slate-500">
+              Statistik keseluruhan penyetoran judul tugas besar.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <!-- TOTAL -->
+            <div
+              class="stat-card rounded-xl border border-slate-200 bg-white p-5"
+            >
+              <div class="flex items-center justify-between">
+                <div
+                  class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"
+                    />
+                    <path d="M14 2v6h6M8 13h8M8 17h8" />
+                  </svg>
+                </div>
+                <span
+                  class="rounded-full bg-blue-50 px-2 py-1 text-[10px] font-medium text-blue-600"
+                  >Semua</span
+                >
+              </div>
+              <p class="mt-5 text-xs text-slate-500">Total Pengajuan</p>
+              <h4
+                id="stat-total"
+                class="mt-1 text-2xl font-bold text-slate-900"
+              >
+                —
+              </h4>
+              <p class="mt-2 text-[11px] text-slate-400">
+                Seluruh pengajuan mahasiswa
+              </p>
+            </div>
+
+            <!-- PENDING -->
+            <div
+              class="stat-card rounded-xl border border-slate-200 bg-white p-5"
+            >
+              <div class="flex items-center justify-between">
+                <div
+                  class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-600"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>
+                </div>
+                <span
+                  class="rounded-full bg-amber-50 px-2 py-1 text-[10px] font-medium text-amber-700"
+                  >Pending</span
+                >
+              </div>
+              <p class="mt-5 text-xs text-slate-500">Menunggu Pemeriksaan</p>
+              <h4
+                id="stat-pending"
+                class="mt-1 text-2xl font-bold text-slate-900"
+              >
+                —
+              </h4>
+              <p class="mt-2 text-[11px] text-slate-400">
+                Pengajuan belum diperiksa
+              </p>
+            </div>
+
+            <!-- REVIEWING -->
+            <div
+              class="stat-card rounded-xl border border-slate-200 bg-white p-5"
+            >
+              <div class="flex items-center justify-between">
+                <div
+                  class="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3M11 7v4l2.5 2.5" />
+                  </svg>
+                </div>
+                <span
+                  class="rounded-full bg-indigo-50 px-2 py-1 text-[10px] font-medium text-indigo-700"
+                  >Review</span
+                >
+              </div>
+              <p class="mt-5 text-xs text-slate-500">Sedang Diperiksa</p>
+              <h4
+                id="stat-reviewing"
+                class="mt-1 text-2xl font-bold text-slate-900"
+              >
+                —
+              </h4>
+              <p class="mt-2 text-[11px] text-slate-400">
+                Dalam proses pemeriksaan
+              </p>
+            </div>
+
+            <!-- REVISION -->
+            <div
+              class="stat-card rounded-xl border border-slate-200 bg-white p-5"
+            >
+              <div class="flex items-center justify-between">
+                <div
+                  class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 20h9" />
+                    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" />
+                  </svg>
+                </div>
+                <span
+                  class="rounded-full bg-blue-50 px-2 py-1 text-[10px] font-medium text-blue-600"
+                  >Revision</span
+                >
+              </div>
+              <p class="mt-5 text-xs text-slate-500">Perlu Revisi</p>
+              <h4
+                id="stat-revision"
+                class="mt-1 text-2xl font-bold text-slate-900"
+              >
+                —
+              </h4>
+              <p class="mt-2 text-[11px] text-slate-400">
+                Pengajuan perlu diperbaiki
+              </p>
+            </div>
+
+            <!-- APPROVED -->
+            <div
+              class="stat-card rounded-xl border border-slate-200 bg-white p-5"
+            >
+              <div class="flex items-center justify-between">
+                <div
+                  class="flex h-11 w-11 items-center justify-center rounded-xl bg-green-50 text-green-600"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                    <path d="m9 11 3 3L22 4" />
+                  </svg>
+                </div>
+                <span
+                  class="rounded-full bg-green-50 px-2 py-1 text-[10px] font-medium text-green-700"
+                  >Approved</span
+                >
+              </div>
+              <p class="mt-5 text-xs text-slate-500">Pengajuan Disetujui</p>
+              <h4
+                id="stat-approved"
+                class="mt-1 text-2xl font-bold text-slate-900"
+              >
+                —
+              </h4>
+              <p class="mt-2 text-[11px] text-slate-400">
+                Pengajuan telah selesai
+              </p>
+            </div>
+
+            <!-- REJECTED -->
+            <div
+              class="stat-card rounded-xl border border-slate-200 bg-white p-5"
+            >
+              <div class="flex items-center justify-between">
+                <div
+                  class="flex h-11 w-11 items-center justify-center rounded-xl bg-red-50 text-red-600"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="m9 9 6 6m0-6-6 6" />
+                  </svg>
+                </div>
+                <span
+                  class="rounded-full bg-red-50 px-2 py-1 text-[10px] font-medium text-red-600"
+                  >Rejected</span
+                >
+              </div>
+              <p class="mt-5 text-xs text-slate-500">Ditolak</p>
+              <h4
+                id="stat-rejected"
+                class="mt-1 text-2xl font-bold text-slate-900"
+              >
+                —
+              </h4>
+              <p class="mt-2 text-[11px] text-slate-400">
+                Seluruh alternatif ditolak
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- CHART AND STATUS -->
+        <section class="mt-7 grid grid-cols-1 gap-5 xl:grid-cols-3">
+          <!-- CHART -->
+          <div
+            class="rounded-xl border border-slate-200 bg-white p-5 xl:col-span-2"
+          >
+            <div>
+              <h3 class="text-sm font-semibold text-slate-900">
+                Statistik Pengajuan
+              </h3>
+              <p class="mt-1 text-xs text-slate-500">
+                Distribusi pengajuan berdasarkan status.
+              </p>
+            </div>
+
+            <div class="relative mx-auto mt-5 h-72 w-full max-w-xl">
+              <canvas id="submission-chart"></canvas>
+            </div>
+
+            <p
+              id="chart-empty"
+              class="hidden py-8 text-center text-xs text-slate-400"
+            >
+              Belum ada data pengajuan untuk ditampilkan.
+            </p>
+          </div>
+
+          <!-- STATUS SUMMARY -->
+          <div class="rounded-xl border border-slate-200 bg-white p-5">
+            <h3 class="text-sm font-semibold text-slate-900">
+              Status Pengajuan
+            </h3>
+            <p class="mt-1 text-xs text-slate-500">
+              Ringkasan berdasarkan status.
+            </p>
+
+            <div class="mt-6 space-y-5">
+              <div>
+                <div class="mb-2 flex justify-between text-xs">
+                  <span class="flex items-center gap-2 text-slate-600">
+                    <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+                    Pending
+                  </span>
+                  <span id="summary-pending" class="font-semibold">0</span>
+                </div>
+                <div class="h-2 overflow-hidden rounded-full bg-slate-100">
+                  <div
+                    id="bar-pending"
+                    class="h-full rounded-full bg-amber-400"
+                    style="width: 0%"
+                  ></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="mb-2 flex justify-between text-xs">
+                  <span class="flex items-center gap-2 text-slate-600">
+                    <span class="h-2 w-2 rounded-full bg-indigo-500"></span>
+                    Reviewing
+                  </span>
+                  <span id="summary-reviewing" class="font-semibold">0</span>
+                </div>
+                <div class="h-2 overflow-hidden rounded-full bg-slate-100">
+                  <div
+                    id="bar-reviewing"
+                    class="h-full rounded-full bg-indigo-500"
+                    style="width: 0%"
+                  ></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="mb-2 flex justify-between text-xs">
+                  <span class="flex items-center gap-2 text-slate-600">
+                    <span class="h-2 w-2 rounded-full bg-blue-500"></span>
+                    Revision
+                  </span>
+                  <span id="summary-revision" class="font-semibold">0</span>
+                </div>
+                <div class="h-2 overflow-hidden rounded-full bg-slate-100">
+                  <div
+                    id="bar-revision"
+                    class="h-full rounded-full bg-blue-500"
+                    style="width: 0%"
+                  ></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="mb-2 flex justify-between text-xs">
+                  <span class="flex items-center gap-2 text-slate-600">
+                    <span class="h-2 w-2 rounded-full bg-green-500"></span>
+                    Approved
+                  </span>
+                  <span id="summary-approved" class="font-semibold">0</span>
+                </div>
+                <div class="h-2 overflow-hidden rounded-full bg-slate-100">
+                  <div
+                    id="bar-approved"
+                    class="h-full rounded-full bg-green-500"
+                    style="width: 0%"
+                  ></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="mb-2 flex justify-between text-xs">
+                  <span class="flex items-center gap-2 text-slate-600">
+                    <span class="h-2 w-2 rounded-full bg-red-500"></span>
+                    Rejected
+                  </span>
+                  <span id="summary-rejected" class="font-semibold">0</span>
+                </div>
+                <div class="h-2 overflow-hidden rounded-full bg-slate-100">
+                  <div
+                    id="bar-rejected"
+                    class="h-full rounded-full bg-red-500"
+                    style="width: 0%"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- RECENT SUBMISSIONS -->
+        <section class="mt-7">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-semibold text-slate-900">
+                Pengajuan Terbaru
+              </h3>
+              <p class="mt-1 text-xs text-slate-500">
+                Daftar penyetoran judul tugas besar terbaru.
+              </p>
+            </div>
+
+            <a
+              href="submissions.html"
+              class="text-xs font-medium text-blue-600 hover:text-blue-700"
+            >
+              Lihat Semua
+            </a>
+          </div>
+
+          <div
+            class="overflow-hidden rounded-xl border border-slate-200 bg-white"
+          >
+            <div class="overflow-x-auto">
+              <table class="w-full min-w-[700px] text-left text-xs">
+                <thead
+                  class="border-b border-slate-200 bg-slate-50 text-slate-500"
+                >
+                  <tr>
+                    <th class="px-5 py-4 font-medium">Kelompok</th>
+                    <th class="px-5 py-4 font-medium">Mata Kuliah</th>
+                    <th class="px-5 py-4 font-medium">Ketua Kelompok</th>
+                    <th class="px-5 py-4 font-medium">Tanggal Pengajuan</th>
+                    <th class="px-5 py-4 font-medium">Status</th>
+                  </tr>
+                </thead>
+
+                <tbody id="recent-submissions-body">
+                  <tr>
+                    <td colspan="5" class="px-5 py-12 text-center">
+                      <p class="text-xs font-medium text-slate-600">
+                        Memuat data pengajuan...
+                      </p>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- QUICK ACCESS -->
+        <section class="mt-7">
+          <div class="mb-4">
+            <h3 class="text-sm font-semibold text-slate-900">Akses Cepat</h3>
+            <p class="mt-1 text-xs text-slate-500">
+              Pintasan menuju menu pengelolaan SIPJUT.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <a
+              href="courses.html"
+              class="rounded-xl border border-slate-200 bg-white p-5 transition hover:border-blue-300 hover:shadow-sm"
+            >
+              <div
+                class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="21"
+                  height="21"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path
+                    d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"
+                  />
+                </svg>
+              </div>
+              <h4 class="mt-4 text-xs font-semibold text-slate-900">
+                Data Mata Kuliah
+              </h4>
+              <p class="mt-1 text-[11px] text-slate-500">Kelola mata kuliah.</p>
+            </a>
+
+            <a
+              href="classes.html"
+              class="rounded-xl border border-slate-200 bg-white p-5 transition hover:border-blue-300 hover:shadow-sm"
+            >
+              <div
+                class="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="21"
+                  height="21"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4" />
+                </svg>
+              </div>
+              <h4 class="mt-4 text-xs font-semibold text-slate-900">
+                Data Kelas
+              </h4>
+              <p class="mt-1 text-[11px] text-slate-500">Kelola data kelas.</p>
+            </a>
+
+            <a
+              href="periods.html"
+              class="rounded-xl border border-slate-200 bg-white p-5 transition hover:border-blue-300 hover:shadow-sm"
+            >
+              <div
+                class="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-50 text-amber-600"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="21"
+                  height="21"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="4" width="18" height="17" rx="2" />
+                  <path d="M16 2v4M8 2v4M3 10h18" />
+                </svg>
+              </div>
+              <h4 class="mt-4 text-xs font-semibold text-slate-900">
+                Periode Pengajuan
+              </h4>
+              <p class="mt-1 text-[11px] text-slate-500">
+                Atur periode penyetoran.
+              </p>
+            </a>
+
+            <a
+              href="submissions.html"
+              class="rounded-xl border border-slate-200 bg-white p-5 transition hover:border-blue-300 hover:shadow-sm"
+            >
+              <div
+                class="flex h-10 w-10 items-center justify-center rounded-lg bg-green-50 text-green-600"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="21"
+                  height="21"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"
+                  />
+                  <path d="M14 2v6h6M8 13h8M8 17h8" />
+                </svg>
+              </div>
+              <h4 class="mt-4 text-xs font-semibold text-slate-900">
+                Pengajuan Judul
+              </h4>
+              <p class="mt-1 text-[11px] text-slate-500">
+                Periksa pengajuan mahasiswa.
+              </p>
+            </a>
+          </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="mt-10 border-t border-slate-200 py-5">
+          <p class="text-center text-xs text-slate-400">
+            © 2026 SIPJUT - Laboratorium Teknik Informatika
+          </p>
+        </footer>
+      </main>
+    </div>
+
+    <!-- SIDEBAR MOBILE SCRIPT -->
+    <script>
+      const sidebar = document.getElementById("sidebar");
+      const overlay = document.getElementById("sidebar-overlay");
+      const toggleButton = document.getElementById("sidebar-toggle");
+      const closeButton = document.getElementById("sidebar-close");
+
+      function openSidebar() {
+        sidebar.classList.add("open");
+        overlay.classList.remove("hidden");
+        toggleButton.setAttribute("aria-expanded", "true");
+        document.body.classList.add("overflow-hidden");
+      }
+
+      function closeSidebar() {
+        sidebar.classList.remove("open");
+        overlay.classList.add("hidden");
+        toggleButton.setAttribute("aria-expanded", "false");
+        document.body.classList.remove("overflow-hidden");
+      }
+
+      toggleButton.addEventListener("click", openSidebar);
+      closeButton.addEventListener("click", closeSidebar);
+      overlay.addEventListener("click", closeSidebar);
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          closeSidebar();
+        }
+      });
+    </script>
+
+    <!-- FIREBASE DASHBOARD -->
+    <script type="module" src="../assets/js/admin/dashboard.js"></script>
+    <script type="module" src="../assets/js/admin/dashboard-data.js"></script>
+  </body>
+</html>

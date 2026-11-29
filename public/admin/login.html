@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2563eb" />
+
+    <title>Login Admin - SIPJUT</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              poppins: ["Poppins", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      * {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+      }
+
+      .login-background {
+        background: #2563eb;
+      }
+
+      .input-field {
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+
+      .input-field:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        outline: none;
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen bg-slate-50 font-poppins">
+    <main class="min-h-screen lg:grid lg:grid-cols-2">
+      <!-- PANEL INFORMASI -->
+      <section
+        class="login-background relative hidden min-h-screen overflow-hidden px-10 py-12 text-white lg:flex lg:flex-col lg:justify-between xl:px-16"
+      >
+        <!-- Dekorasi sederhana -->
+        <div
+          class="absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/10"
+        ></div>
+        <div
+          class="absolute -bottom-32 -left-24 h-96 w-96 rounded-full border border-white/10"
+        ></div>
+
+        <!-- Logo -->
+        <div class="relative z-10">
+          <a href="/" class="inline-flex items-center gap-3">
+            <div
+              class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 text-xl font-bold"
+            >
+              S
+            </div>
+
+            <span class="text-2xl font-bold tracking-wide">SIPJUT</span>
+          </a>
+        </div>
+
+        <!-- Informasi SIPJUT -->
+        <div class="relative z-10 max-w-xl">
+          <div
+            class="mb-6 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-medium tracking-wide text-blue-50"
+          >
+            SISTEM INFORMASI AKADEMIK
+          </div>
+
+          <h1 class="text-4xl font-bold leading-tight xl:text-5xl">
+            Kelola Penyetoran Judul Tugas Besar dengan Lebih Mudah.
+          </h1>
+
+          <p class="mt-6 max-w-lg text-sm leading-8 text-blue-100 xl:text-base">
+            Platform pengelolaan pengajuan judul tugas besar yang membantu
+            proses penyetoran, pemeriksaan, revisi, dan penetapan judul menjadi
+            lebih terstruktur.
+          </p>
+
+          <!-- Keunggulan -->
+          <div class="mt-10 space-y-5">
+            <div class="flex items-center gap-4">
+              <div
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15"
+              >
+                <svg
+                  class="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+              </div>
+
+              <div>
+                <p class="text-sm font-semibold">Pengelolaan Terstruktur</p>
+                <p class="text-xs text-blue-100">
+                  Kelola data pengajuan dalam satu sistem.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <div
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15"
+              >
+                <svg
+                  class="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+              </div>
+
+              <div>
+                <p class="text-sm font-semibold">Pemantauan Pengajuan</p>
+                <p class="text-xs text-blue-100">
+                  Pantau pemeriksaan dan perkembangan pengajuan.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="relative z-10 text-xs text-blue-100">
+          SIPJUT &copy; 2026. Laboratorium Teknik Informatika
+        </div>
+      </section>
+
+      <!-- PANEL LOGIN -->
+      <section
+        class="flex min-h-screen items-center justify-center px-5 py-10 sm:px-8 lg:px-12 xl:px-20"
+      >
+        <div class="w-full max-w-md">
+          <!-- Logo Mobile -->
+          <div class="mb-10 text-center lg:hidden">
+            <a
+              href="/"
+              class="inline-flex items-center gap-2 text-2xl font-bold tracking-tight text-blue-700"
+            >
+              <span
+                class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white"
+              >
+                S
+              </span>
+
+              SIPJUT
+            </a>
+
+            <p class="mt-2 text-xs text-slate-500">
+              Sistem Penyetoran Judul Tugas Besar
+            </p>
+          </div>
+
+          <!-- Heading -->
+          <div class="mb-9 text-center lg:text-left">
+            <div
+              class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 lg:mx-0"
+            >
+              <svg
+                class="h-7 w-7"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                  d="M15 7a3 3 0 11-6 0 3 3 0 016 0zM5 20a7 7 0 0114 0"
+                />
+              </svg>
+            </div>
+
+            <p
+              class="mb-2 text-sm font-semibold uppercase tracking-wider text-blue-600"
+            >
+              Admin Portal
+            </p>
+
+            <h2
+              class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+            >
+              Selamat Datang
+            </h2>
+
+            <p
+              class="mx-auto mt-3 max-w-sm text-sm leading-7 text-slate-500 lg:mx-0 lg:max-w-none"
+            >
+              Silakan masuk menggunakan akun Admin Utama untuk mengakses
+              dashboard pengelolaan SIPJUT.
+            </p>
+          </div>
+
+          <!-- Form Login -->
+          <form id="login-form" class="space-y-5">
+            <!-- Email -->
+            <div>
+              <label
+                for="email"
+                class="mb-2 block text-sm font-semibold text-slate-700"
+              >
+                Alamat Email
+              </label>
+
+              <div class="relative">
+                <div
+                  class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400"
+                >
+                  <svg
+                    class="h-5 w-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.8"
+                      d="M3 7l9 6 9-6M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"
+                    />
+                  </svg>
+                </div>
+
+                <input
+                  type="email"
+                  id="email"
+                  autocomplete="username"
+                  placeholder="Masukkan email admin"
+                  required
+                  class="input-field w-full rounded-xl border border-slate-200 bg-white py-3.5 pl-12 pr-4 text-sm text-slate-800 placeholder:text-slate-400"
+                />
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div>
+              <label
+                for="password"
+                class="mb-2 block text-sm font-semibold text-slate-700"
+              >
+                Password
+              </label>
+
+              <div class="relative">
+                <div
+                  class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400"
+                >
+                  <svg
+                    class="h-5 w-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.8"
+                      d="M7 10V7a5 5 0 0110 0v3m-12 0h14v11H5V10zm7 4v3"
+                    />
+                  </svg>
+                </div>
+
+                <input
+                  type="password"
+                  id="password"
+                  autocomplete="current-password"
+                  placeholder="Masukkan password"
+                  required
+                  class="input-field w-full rounded-xl border border-slate-200 bg-white py-3.5 pl-12 pr-12 text-sm text-slate-800 placeholder:text-slate-400"
+                />
+
+                <button
+                  type="button"
+                  id="toggle-password"
+                  aria-label="Tampilkan password"
+                  aria-pressed="false"
+                  class="absolute inset-y-0 right-0 flex items-center px-4 text-slate-400 transition hover:text-blue-600"
+                >
+                  <svg
+                    id="eye-icon"
+                    class="h-5 w-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.8"
+                      d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"
+                    />
+                    <circle cx="12" cy="12" r="3" stroke-width="1.8" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Pesan -->
+            <div
+              id="message"
+              class="hidden rounded-xl px-4 py-3 text-sm"
+              role="alert"
+              aria-live="polite"
+            ></div>
+
+            <!-- Tombol Login -->
+            <button
+              type="submit"
+              id="login-button"
+              class="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-100 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              Masuk ke Dashboard
+
+              <svg
+                class="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M5 12h14m-6-6l6 6-6 6"
+                />
+              </svg>
+            </button>
+          </form>
+
+          <!-- Informasi Keamanan -->
+          <div class="my-8 flex items-center gap-4">
+            <div class="h-px flex-1 bg-slate-200"></div>
+            <span class="text-xs text-slate-400">
+              Akses khusus administrator
+            </span>
+            <div class="h-px flex-1 bg-slate-200"></div>
+          </div>
+
+          <div
+            class="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4"
+          >
+            <svg
+              class="mt-0.5 h-5 w-5 shrink-0 text-slate-500"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 9v3m0 4h.01M10.3 3.9L2.5 17.4A2 2 0 004.2 20h15.6a2 2 0 001.7-2.6L13.7 3.9a2 2 0 00-3.4 0z"
+              />
+            </svg>
+
+            <p class="text-xs leading-6 text-slate-600">
+              Halaman ini hanya diperuntukkan bagi Admin Utama SIPJUT. Jangan
+              bagikan informasi akun kepada pihak lain.
+            </p>
+          </div>
+
+          <!-- Footer Mobile -->
+          <p class="mt-8 text-center text-xs text-slate-400">
+            SIPJUT &copy; 2026. Laboratorium Teknik Informatika
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toggle Password -->
+    <script>
+      const passwordInput = document.getElementById("password");
+      const togglePassword = document.getElementById("toggle-password");
+
+      togglePassword.addEventListener("click", () => {
+        const isPassword = passwordInput.type === "password";
+
+        passwordInput.type = isPassword ? "text" : "password";
+
+        togglePassword.setAttribute("aria-pressed", String(isPassword));
+
+        togglePassword.setAttribute(
+          "aria-label",
+          isPassword ? "Sembunyikan password" : "Tampilkan password",
+        );
+      });
+    </script>
+
+    <!-- Firebase Login -->
+    <script type="module" src="../assets/js/admin/login.js"></script>
+  </body>
+</html>

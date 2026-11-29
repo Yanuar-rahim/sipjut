@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2563eb" />
+
+    <title>Form Pengajuan Judul - SIPJUT</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              poppins: ["Poppins", "sans-serif"],
+            },
+            colors: {
+              primary: "#2563eb",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* Sama seperti halaman beranda */
+      .hero-pattern {
+        background-image: radial-gradient(#bfdbfe 1px, transparent 1px);
+        background-size: 24px 24px;
+      }
+
+      .nav-link {
+        transition: all 0.2s ease;
+      }
+
+      .nav-link:hover {
+        color: #2563eb;
+      }
+
+      /* Form */
+      .form-input {
+        width: 100%;
+        min-width: 0;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 13px;
+        font-weight: 500;
+        color: #1e293b;
+        outline: none;
+        background: #f8fafc;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s,
+          background-color 0.2s;
+      }
+
+      .form-input:hover {
+        border-color: #cbd5e1;
+      }
+
+      .form-input:focus {
+        border-color: #3b82f6;
+        background: white;
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+      }
+
+      .form-input::placeholder {
+        font-weight: 400;
+        color: #94a3b8;
+      }
+
+      select.form-input {
+        cursor: pointer;
+      }
+
+      textarea.form-input {
+        resize: vertical;
+        min-height: 105px;
+        line-height: 1.8;
+      }
+
+      .section-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        background: white;
+      }
+
+      .required {
+        color: #dc2626;
+      }
+
+      .member-card,
+      .title-card {
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+
+      .member-card:focus-within,
+      .title-card:focus-within {
+        border-color: #bfdbfe;
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.05);
+      }
+
+      .title-card {
+        scroll-margin-top: 100px;
+      }
+
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      #notification {
+        animation: notification-in 0.25s ease;
+      }
+
+      @keyframes notification-in {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .section-card {
+          border-radius: 14px;
+        }
+
+        .member-card,
+        .title-card {
+          padding: 15px;
+          border-radius: 12px;
+        }
+
+        .form-input {
+          padding: 11px 12px;
+          font-size: 12px;
+        }
+
+        textarea.form-input {
+          min-height: 95px;
+        }
+
+        .action-buttons a,
+        .action-buttons button {
+          width: 100%;
+          min-height: 46px;
+        }
+
+        #notification {
+          right: 14px;
+          bottom: 14px;
+          left: 14px;
+          max-width: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="bg-white text-slate-800">
+    <!-- NAVBAR -->
+    <header
+      class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex h-[76px] w-full max-w-none items-center justify-between px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20"
+      >
+        <!-- LOGO -->
+        <a href="/" class="flex items-center gap-3">
+          <div
+            class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-lg font-bold text-white"
+          >
+            S
+          </div>
+
+          <div>
+            <h1 class="text-lg font-bold tracking-tight text-slate-900">
+              SIPJUT
+            </h1>
+            <p class="text-[10px] font-medium text-slate-500">
+              Sistem Penyetoran Judul
+            </p>
+          </div>
+        </a>
+
+        <!-- DESKTOP NAVIGATION -->
+        <nav class="hidden items-center gap-8 md:flex">
+          <a href="/" class="nav-link text-sm font-medium text-slate-600">
+            Beranda
+          </a>
+
+          <a
+            href="/#tentang"
+            class="nav-link text-sm font-medium text-slate-600"
+          >
+            Tentang
+          </a>
+
+          <a href="/#alur" class="nav-link text-sm font-medium text-slate-600">
+            Alur Pengajuan
+          </a>
+
+          <a
+            href="/#informasi"
+            class="nav-link text-sm font-medium text-slate-600"
+          >
+            Informasi
+          </a>
+        </nav>
+
+        <!-- DESKTOP BUTTON -->
+        <div class="hidden items-center gap-3 md:flex">
+          <a
+            href="cek-status.html"
+            class="rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+          >
+            Cek Status
+          </a>
+
+          <a
+            href="pengajuan.html"
+            class="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+            aria-current="page"
+          >
+            Ajukan Judul
+          </a>
+        </div>
+
+        <!-- MOBILE BUTTON -->
+        <button
+          id="mobile-menu-button"
+          class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 md:hidden"
+          aria-label="Buka menu"
+          aria-expanded="false"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- MOBILE NAVIGATION -->
+      <div
+        id="mobile-menu"
+        class="hidden border-t border-slate-100 bg-white px-5 py-4 md:hidden"
+      >
+        <nav class="flex flex-col gap-4">
+          <a href="/" class="nav-link text-sm font-medium text-slate-600">
+            Beranda
+          </a>
+
+          <a
+            href="/#tentang"
+            class="nav-link text-sm font-medium text-slate-600"
+          >
+            Tentang
+          </a>
+
+          <a href="/#alur" class="nav-link text-sm font-medium text-slate-600">
+            Alur Pengajuan
+          </a>
+
+          <a
+            href="/#informasi"
+            class="nav-link text-sm font-medium text-slate-600"
+          >
+            Informasi
+          </a>
+
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <a
+              href="cek-status.html"
+              class="rounded-lg border border-slate-200 px-3 py-2.5 text-center text-sm font-semibold text-slate-700"
+            >
+              Cek Status
+            </a>
+
+            <a
+              href="pengajuan.html"
+              class="rounded-lg bg-blue-600 px-3 py-2.5 text-center text-sm font-semibold text-white"
+              aria-current="page"
+            >
+              Ajukan Judul
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- PAGE HEADER -->
+    <section
+      data-aos="fade-up"
+      data-aos-duration="900"
+      class="relative overflow-hidden border-b border-slate-200 bg-slate-50"
+    >
+      <div class="hero-pattern absolute inset-0 opacity-40"></div>
+
+      <div
+        class="page-heading relative w-full px-5 py-12 sm:px-8 lg:px-12 lg:py-16 xl:px-16 2xl:px-20"
+      >
+        
+        <div
+          class="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2"
+        >
+          <span class="h-2 w-2 rounded-full bg-blue-600"></span>
+          <span class="text-xs font-semibold text-blue-700">
+            Layanan Pengajuan Online
+          </span>
+        </div>
+
+        <h2
+          class="max-w-3xl text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl"
+        >
+          Form Pengajuan Judul
+          <span class="text-blue-600">Tugas Besar</span>
+        </h2>
+
+        <p class="mt-6 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
+          Lengkapi informasi kelompok dan masukkan tiga alternatif judul tugas
+          besar yang akan diajukan untuk proses pemeriksaan oleh admin.
+        </p>
+      </div>
+    </section>
+
+    <!-- MAIN -->
+    <main
+      class="main-content w-full px-5 py-10 sm:px-8 lg:px-12 lg:py-14 xl:px-16 2xl:px-20"
+    >
+      <div
+        class="grid items-start gap-8 lg:grid-cols-[1fr_340px] xl:grid-cols-[1fr_380px]"
+      >
+        <!-- INFORMATION (sidebar di desktop, di atas form pada HP) -->
+        <aside class="lg:sticky lg:top-24 lg:order-2">
+          <div
+            data-aos="fade-up"
+            data-aos-delay="100"
+            class="information-card rounded-2xl border border-blue-100 bg-blue-50 p-5 sm:p-6"
+          >
+            <div class="flex items-center gap-3">
+              <div
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white text-blue-600"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="21"
+                  height="21"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 16v-4" />
+                  <path d="M12 8h.01" />
+                </svg>
+              </div>
+
+              <h3 class="text-sm font-bold text-blue-900">
+                Perhatikan Sebelum Mengisi
+              </h3>
+            </div>
+
+            <ul class="mt-5 space-y-3 text-xs leading-6 text-blue-800">
+              <li class="flex gap-3">
+                <span
+                  class="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white text-[10px] font-bold text-blue-600"
+                  >1</span
+                >
+                Anggota kelompok terdiri dari 2–3 mahasiswa.
+              </li>
+              <li class="flex gap-3">
+                <span
+                  class="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white text-[10px] font-bold text-blue-600"
+                  >2</span
+                >
+                Setiap kelompok wajib mengajukan 3 alternatif judul.
+              </li>
+              <li class="flex gap-3">
+                <span
+                  class="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white text-[10px] font-bold text-blue-600"
+                  >3</span
+                >
+                Pastikan NIM seluruh anggota benar dan tidak duplikat.
+              </li>
+              <li class="flex gap-3">
+                <span
+                  class="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white text-[10px] font-bold text-blue-600"
+                  >4</span
+                >
+                Tentukan satu orang sebagai ketua kelompok.
+              </li>
+              <li class="flex gap-3">
+                <span
+                  class="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white text-[10px] font-bold text-blue-600"
+                  >5</span
+                >
+                Periksa kembali seluruh data sebelum dikirim.
+              </li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- FORM -->
+        <form id="submission-form" class="space-y-6 lg:order-1" novalidate>
+          <!-- SECTION 1: DATA AKADEMIK -->
+          <section data-aos="fade-up" class="section-card overflow-hidden">
+            <div
+              class="section-header border-b border-slate-100 px-5 py-5 sm:px-6"
+            >
+              <div class="flex items-center gap-3">
+                <div
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-sm font-bold text-blue-600"
+                >
+                  01
+                </div>
+
+                <div class="min-w-0">
+                  <h3 class="text-sm font-bold text-slate-900 sm:text-base">
+                    Informasi Akademik
+                  </h3>
+                  <p class="mt-1 text-xs leading-5 text-slate-500">
+                    Pilih mata kuliah, kelas, dan periode pengajuan.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-body grid gap-5 p-5 sm:p-6 md:grid-cols-2">
+              <div class="min-w-0">
+                <label
+                  for="course-id"
+                  class="mb-2 block text-xs font-semibold text-slate-700"
+                >
+                  Mata Kuliah <span class="required">*</span>
+                </label>
+
+                <select
+                  id="course-id"
+                  name="course_id"
+                  class="form-input"
+                  required
+                >
+                  <option value="">Pilih mata kuliah</option>
+                </select>
+
+                <p class="mt-2 text-[11px] leading-5 text-slate-400">
+                  Pilihan akan dimuat dari data mata kuliah.
+                </p>
+              </div>
+
+              <div class="min-w-0">
+                <label
+                  for="class-id"
+                  class="mb-2 block text-xs font-semibold text-slate-700"
+                >
+                  Kelas <span class="required">*</span>
+                </label>
+
+                <select
+                  id="class-id"
+                  name="class_id"
+                  class="form-input"
+                  required
+                >
+                  <option value="">Pilih kelas</option>
+                </select>
+              </div>
+
+              <div class="min-w-0 md:col-span-2">
+                <label
+                  for="period-id"
+                  class="mb-2 block text-xs font-semibold text-slate-700"
+                >
+                  Periode Pengajuan <span class="required">*</span>
+                </label>
+
+                <select
+                  id="period-id"
+                  name="period_id"
+                  class="form-input"
+                  required
+                >
+                  <option value="">Pilih periode pengajuan</option>
+                </select>
+
+                <p class="mt-2 text-[11px] leading-5 text-slate-400">
+                  Hanya periode pengajuan yang aktif akan ditampilkan.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 2: DATA KELOMPOK -->
+          <section data-aos="fade-up" class="section-card overflow-hidden">
+            <div
+              class="section-header flex flex-col gap-3 border-b border-slate-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6"
+            >
+              <div class="flex items-center gap-3">
+                <div
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-sm font-bold text-blue-600"
+                >
+                  02
+                </div>
+
+                <div class="min-w-0">
+                  <h3 class="text-sm font-bold text-slate-900 sm:text-base">
+                    Data Kelompok
+                  </h3>
+                  <p class="mt-1 text-xs leading-5 text-slate-500">
+                    Masukkan identitas seluruh anggota kelompok.
+                  </p>
+                </div>
+              </div>
+
+              <span
+                class="w-fit rounded-full bg-blue-50 px-3 py-1.5 text-[11px] font-semibold text-blue-700"
+              >
+                2–3 Anggota
+              </span>
+            </div>
+
+            <div class="section-body p-5 sm:p-6">
+              <div class="mb-6">
+                <label
+                  for="group-name"
+                  class="mb-2 block text-xs font-semibold text-slate-700"
+                >
+                  Nama Kelompok <span class="required">*</span>
+                </label>
+
+                <input
+                  type="text"
+                  id="group-name"
+                  name="group_name"
+                  class="form-input"
+                  placeholder="Contoh: Kelompok Gacor"
+                  maxlength="100"
+                  required
+                />
+              </div>
+
+              <div
+                class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+              >
+                <div>
+                  <h4 class="text-xs font-bold text-slate-800">
+                    Daftar Anggota
+                  </h4>
+                  <p class="mt-1 text-[11px] leading-5 text-slate-500">
+                    Tentukan satu orang sebagai ketua kelompok.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  id="add-member-button"
+                  class="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-blue-200 bg-white px-4 py-2.5 text-xs font-semibold text-blue-600 transition hover:bg-blue-50"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                  Tambah Anggota
+                </button>
+              </div>
+
+              <div id="members-container" class="space-y-4">
+                <!-- MEMBER 1 -->
+                <div
+                  class="member-card rounded-xl border border-slate-200 p-5"
+                  data-member="1"
+                >
+                  <div
+                    class="mb-5 flex flex-wrap items-center justify-between gap-3"
+                  >
+                    <div class="flex items-center gap-2">
+                      <span
+                        class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 text-xs font-bold text-blue-700"
+                      >
+                        1
+                      </span>
+
+                      <h5 class="text-xs font-bold text-slate-800">
+                        Anggota 1
+                      </h5>
+                    </div>
+
+                    <span
+                      class="rounded-full bg-blue-50 px-3 py-1 text-[10px] font-semibold text-blue-700"
+                    >
+                      Ketua Kelompok
+                    </span>
+                  </div>
+
+                  <div class="grid gap-4 md:grid-cols-2">
+                    <div class="min-w-0">
+                      <label
+                        class="mb-2 block text-xs font-semibold text-slate-700"
+                      >
+                        Nama Lengkap <span class="required">*</span>
+                      </label>
+
+                      <input
+                        type="text"
+                        name="member_name[]"
+                        class="form-input"
+                        placeholder="Masukkan nama lengkap"
+                        maxlength="100"
+                        required
+                      />
+                    </div>
+
+                    <div class="min-w-0">
+                      <label
+                        class="mb-2 block text-xs font-semibold text-slate-700"
+                      >
+                        NIM <span class="required">*</span>
+                      </label>
+
+                      <input
+                        type="text"
+                        name="member_nim[]"
+                        class="form-input"
+                        placeholder="Masukkan NIM"
+                        maxlength="30"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div class="mt-5">
+                    <label
+                      class="flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-600"
+                    >
+                      <input
+                        type="radio"
+                        name="group_leader"
+                        value="0"
+                        checked
+                        class="h-4 w-4 accent-blue-600"
+                      />
+                      Tetapkan sebagai ketua kelompok
+                    </label>
+                  </div>
+                </div>
+
+                <!-- MEMBER 2 -->
+                <div
+                  class="member-card rounded-xl border border-slate-200 p-5"
+                  data-member="2"
+                >
+                  <div class="mb-5 flex items-center gap-2">
+                    <span
+                      class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 text-xs font-bold text-blue-700"
+                    >
+                      2
+                    </span>
+
+                    <h5 class="text-xs font-bold text-slate-800">Anggota 2</h5>
+                  </div>
+
+                  <div class="grid gap-4 md:grid-cols-2">
+                    <div class="min-w-0">
+                      <label
+                        class="mb-2 block text-xs font-semibold text-slate-700"
+                      >
+                        Nama Lengkap <span class="required">*</span>
+                      </label>
+
+                      <input
+                        type="text"
+                        name="member_name[]"
+                        class="form-input"
+                        placeholder="Masukkan nama lengkap"
+                        maxlength="100"
+                        required
+                      />
+                    </div>
+
+                    <div class="min-w-0">
+                      <label
+                        class="mb-2 block text-xs font-semibold text-slate-700"
+                      >
+                        NIM <span class="required">*</span>
+                      </label>
+
+                      <input
+                        type="text"
+                        name="member_nim[]"
+                        class="form-input"
+                        placeholder="Masukkan NIM"
+                        maxlength="30"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div class="mt-5">
+                    <label
+                      class="flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-600"
+                    >
+                      <input
+                        type="radio"
+                        name="group_leader"
+                        value="1"
+                        class="h-4 w-4 accent-blue-600"
+                      />
+                      Tetapkan sebagai ketua kelompok
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <p
+                class="mt-4 flex items-center gap-2 text-[11px] text-slate-400"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 16v-4M12 8h.01" />
+                </svg>
+                Maksimal 3 anggota dalam satu kelompok.
+              </p>
+            </div>
+          </section>
+
+          <!-- SECTION 3: ALTERNATIF JUDUL -->
+          <section data-aos="fade-up" class="section-card overflow-hidden">
+            <div
+              class="section-header border-b border-slate-100 px-5 py-5 sm:px-6"
+            >
+              <div class="flex items-center gap-3">
+                <div
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-sm font-bold text-blue-600"
+                >
+                  03
+                </div>
+
+                <div class="min-w-0">
+                  <h3 class="text-sm font-bold text-slate-900 sm:text-base">
+                    Alternatif Judul Tugas Besar
+                  </h3>
+                  <p class="mt-1 text-xs leading-5 text-slate-500">
+                    Masukkan tiga alternatif judul yang diajukan.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-6 p-5 sm:p-6">
+              <!-- TITLE 1 -->
+              <div
+                data-aos="fade-up"
+                class="title-card rounded-xl border border-slate-200 p-5"
+              >
+                <div class="mb-5 flex items-center gap-3">
+                  <span
+                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-sm font-bold text-white shadow-lg shadow-blue-600/20"
+                  >
+                    1
+                  </span>
+
+                  <div>
+                    <h4 class="text-sm font-bold text-slate-900">
+                      Alternatif Judul Pertama
+                    </h4>
+                    <p class="mt-1 text-[11px] text-slate-500">
+                      Prioritas utama kelompok.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="space-y-4">
+                  <div>
+                    <label
+                      class="mb-2 block text-xs font-semibold text-slate-700"
+                    >
+                      Nama Judul <span class="required">*</span>
+                    </label>
+                    <textarea
+                      name="title_name[]"
+                      class="form-input"
+                      placeholder="Masukkan judul tugas besar pertama"
+                      maxlength="500"
+                      required
+                    ></textarea>
+                  </div>
+
+                  <div>
+                    <label
+                      class="mb-2 block text-xs font-semibold text-slate-700"
+                    >
+                      Deskripsi <span class="required">*</span>
+                    </label>
+                    <textarea
+                      name="title_description[]"
+                      class="form-input"
+                      placeholder="Jelaskan gambaran umum sistem atau penelitian yang diusulkan"
+                      maxlength="3000"
+                      required
+                    ></textarea>
+                  </div>
+
+                  <div>
+                    <label
+                      class="mb-2 block text-xs font-semibold text-slate-700"
+                    >
+                      Latar Belakang <span class="required">*</span>
+                    </label>
+                    <textarea
+                      name="title_background[]"
+                      class="form-input"
+                      placeholder="Jelaskan permasalahan atau alasan pemilihan judul"
+                      maxlength="3000"
+                      required
+                    ></textarea>
+                  </div>
+
+                  <div>
+                    <label
+                      class="mb-2 block text-xs font-semibold text-slate-700"
+                    >
+                      Tujuan <span class="required">*</span>
+                    </label>
+                    <textarea
+                      name="title_objectives[]"
+                      class="form-input"
+                      placeholder="Jelaskan tujuan yang ingin dicapai"
+                      maxlength="2000"
+                      required
+                    ></textarea>
+                  </div>
+
+                  <div>
+                    <label
+                      class="mb-2 block text-xs font-semibold text-slate-700"
+                    >
+                      Teknologi yang Digunakan <span class="required">*</span>
+                    </label>
+                    <textarea
+                      name="title_technologies[]"
+                      class="form-input"
+                      placeholder="Contoh: JAVA + XML, HTML, CSS, JavaScript, Firebase"
+                      maxlength="1000"
+                      required
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TITLE 2 -->
+              <div
+                data-aos="fade-up"
+                class="title-card rounded-xl border border-slate-200 p-5"
+              >
+                <div class="mb-5 flex items-center gap-3">
+                  <span
+                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-sm font-bold text-white shadow-lg shadow-blue-600/20"
+                  >
+                    2
+                  </span>
+
+                  <div>
+                    <h4 class="text-sm font-bold text-slate-900">
+                      Alternatif Judul Kedua
+                    </h4>
+                    <p class="mt-1 text-[11px] text-slate-500">
+                      Prioritas alternatif kedua.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="space-y-4">
+                  <div>
+                    <label
+                      class="mb-2 block text-xs font-semibold text-slate-700"
+                    >
+                      Nama Judul <span class="required">*</span>
+                    </label>
+                    <textarea
+                      name="title_name[]"
+                      class="form-input"
+                      placeholder="Masukkan judul tugas besar kedua"
+                      maxlength="500"
+                      required
+                    ></textarea>
+                  </div>
+
+                  <div>
+                    <label
+                      class="mb-2 block text-xs font-semibold text-slate-700"
+                    >
+                      Deskripsi <span class="required">*</span>
+                    </label>
+                    <textarea
+                      name="title_description[]"
+                      class="form-input"
+                      placeholder="Jelaskan gambaran umum sistem atau penelitian yang diusulkan"
+                      maxlength="3000"
+                      required
+                    ></textarea>
+                  </div>
+
+                  <div>
+                    <label
+                      class="mb-2 block text-xs font-semibold text-slate-700"
+                    >
+                      Latar Belakang <span class="required">*</span>
+                    </label>
+                    <textarea
+                      name="title_background[]"
+                      class="form-input"
+                      placeholder="Jelaskan permasalahan atau alasan pemilihan judul"
+                      maxlength="3000"
+                      required
+                    ></textarea>
+                  </div>
+
+                  <div>
+                    <label
+                      class="mb-2 block text-xs font-semibold text-slate-700"
+                    >
+                      Tujuan <span class="required">*</span>
+                    </label>
+                    <textarea
+                      name="title_objectives[]"
+                      class="form-input"
+                      placeholder="Jelaskan tujuan yang ingin dicapai"
+                      maxlength="2000"
+                      required
+                    ></textarea>
+                  </div>
+
+                  <div>
+                    <label
+                      class="mb-2 block text-xs font-semibold text-slate-700"
+                    >
+                      Teknologi yang Digunakan <span class="required">*</span>
+                    </label>
+                    <textarea
+                      name="title_technologies[]"
+                      class="form-input"
+                      placeholder="Contoh: JAVA + XML, PHP, Firebase, Laravel"
+                      maxlength="1000"
+                      required
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TITLE 3 -->
+              <div
+                data-aos="fade-up"
+                class="title-card rounded-xl border border-slate-200 p-5"
+              >
+                <div class="mb-5 flex items-center gap-3">
+                  <span
+                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-sm font-bold text-white shadow-lg shadow-blue-600/20"
+                  >
+                    3
+                  </span>
+
+                  <div>
+                    <h4 class="text-sm font-bold text-slate-900">
+                      Alternatif Judul Ketiga
+                    </h4>
+                    <p class="mt-1 text-[11px] text-slate-500">
+                      Prioritas alternatif ketiga.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="space-y-4">
+                  <div>
+                    <label
+                      class="mb-2 block text-xs font-semibold text-slate-700"
+                    >
+                      Nama Judul <span class="required">*</span>
+                    </label>
+                    <textarea
+                      name="title_name[]"
+                      class="form-input"
+                      placeholder="Masukkan judul tugas besar ketiga"
+                      maxlength="500"
+                      required
+                    ></textarea>
+                  </div>
+
+                  <div>
+                    <label
+                      class="mb-2 block text-xs font-semibold text-slate-700"
+                    >
+                      Deskripsi <span class="required">*</span>
+                    </label>
+                    <textarea
+                      name="title_description[]"
+                      class="form-input"
+                      placeholder="Jelaskan gambaran umum sistem atau penelitian yang diusulkan"
+                      maxlength="3000"
+                      required
+                    ></textarea>
+                  </div>
+
+                  <div>
+                    <label
+                      class="mb-2 block text-xs font-semibold text-slate-700"
+                    >
+                      Latar Belakang <span class="required">*</span>
+                    </label>
+                    <textarea
+                      name="title_background[]"
+                      class="form-input"
+                      placeholder="Jelaskan permasalahan atau alasan pemilihan judul"
+                      maxlength="3000"
+                      required
+                    ></textarea>
+                  </div>
+
+                  <div>
+                    <label
+                      class="mb-2 block text-xs font-semibold text-slate-700"
+                    >
+                      Tujuan <span class="required">*</span>
+                    </label>
+                    <textarea
+                      name="title_objectives[]"
+                      class="form-input"
+                      placeholder="Jelaskan tujuan yang ingin dicapai"
+                      maxlength="2000"
+                      required
+                    ></textarea>
+                  </div>
+
+                  <div>
+                    <label
+                      class="mb-2 block text-xs font-semibold text-slate-700"
+                    >
+                      Teknologi yang Digunakan <span class="required">*</span>
+                    </label>
+                    <textarea
+                      name="title_technologies[]"
+                      class="form-input"
+                      placeholder="Contoh: JAVA + XML, Python, Firebase"
+                      maxlength="1000"
+                      required
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- CONFIRMATION -->
+          <section data-aos="fade-up" class="section-card p-5 sm:p-6">
+            <div class="flex items-center gap-3">
+              <div
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M9 12l2 2 4-4" />
+                  <circle cx="12" cy="12" r="10" />
+                </svg>
+              </div>
+
+              <h3 class="text-sm font-bold text-slate-900 sm:text-base">
+                Pernyataan Pengajuan
+              </h3>
+            </div>
+
+            <p class="mt-4 text-xs leading-7 text-slate-500">
+              Dengan melanjutkan proses pengajuan, kelompok menyatakan bahwa
+              informasi anggota dan alternatif judul yang dimasukkan telah
+              diperiksa dan sesuai dengan keadaan sebenarnya.
+            </p>
+
+            <label
+              class="mt-5 flex cursor-pointer items-start gap-3 rounded-xl border border-slate-100 bg-slate-50 p-4"
+            >
+              <input
+                type="checkbox"
+                id="confirmation"
+                class="mt-0.5 h-4 w-4 shrink-0 rounded accent-blue-600"
+                required
+              />
+
+              <span class="text-xs leading-6 text-slate-600">
+                Saya menyatakan bahwa seluruh data yang diisi benar dan telah
+                mendapatkan persetujuan dari seluruh anggota kelompok.
+                <span class="required">*</span>
+              </span>
+            </label>
+          </section>
+
+          <!-- ACTION BUTTONS -->
+          <div
+            data-aos="fade-up"
+            class="action-buttons flex flex-col-reverse gap-3 sm:flex-row sm:justify-between"
+          >
+            <a
+              href="/"
+              class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-7 py-3.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
+            >
+              Batal
+            </a>
+
+            <button
+              type="submit"
+              id="submit-button"
+              class="inline-flex items-center justify-center rounded-xl bg-blue-600 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              Periksa Data Pengajuan
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- NOTIFICATION -->
+      <div
+        id="notification"
+        class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl border border-slate-200 bg-white p-4 shadow-xl"
+        role="alert"
+        aria-live="polite"
+      >
+        <p
+          id="notification-message"
+          class="text-xs font-medium leading-6 text-slate-700"
+        ></p>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-200 bg-slate-50">
+      <div
+        class="mx-auto flex w-full max-w-none flex-col gap-5 px-5 py-8 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12 xl:px-16 2xl:px-20"
+      >
+        <div class="flex items-center gap-3">
+          <div
+            class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-600 font-bold text-white"
+          >
+            S
+          </div>
+
+          <div>
+            <p class="text-sm font-bold text-slate-900">SIPJUT</p>
+
+            <p class="text-xs text-slate-500">
+              Sistem Informasi Penyetoran Judul Tugas Besar
+            </p>
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-500">
+          &copy; <span id="current-year">2026</span> SIPJUT. Laboratorium Teknik
+          Informatika.
+        </p>
+      </div>
+    </footer>
+
+    <!-- LIBRARY -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- MOBILE MENU SCRIPT -->
+    <script>
+      const mobileMenuButton = document.getElementById("mobile-menu-button");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      mobileMenuButton.addEventListener("click", () => {
+        const isHidden = mobileMenu.classList.toggle("hidden");
+
+        mobileMenuButton.setAttribute("aria-expanded", String(!isHidden));
+      });
+
+      document.querySelectorAll("#mobile-menu a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+          mobileMenuButton.setAttribute("aria-expanded", "false");
+        });
+      });
+    </script>
+
+    <script>
+      document.getElementById("current-year").textContent =
+        new Date().getFullYear();
+
+      AOS.init({
+        duration: 650,
+        easing: "ease-out-cubic",
+        once: true,
+        offset: 60,
+        disable: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      });
+    </script>
+
+    <!-- FIREBASE / APPLICATION -->
+    <script type="module" src="../assets/js/mahasiswa/pengajuan.js"></script>
+  </body>
+</html>

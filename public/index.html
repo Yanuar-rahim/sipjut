@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2563eb" />
+
+    <title>SIPJUT - Sistem Informasi Penyetoran Judul Tugas Besar</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              poppins: ["Poppins", "sans-serif"],
+            },
+            colors: {
+              primary: "#2563eb",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+      }
+
+      .hero-pattern {
+        background-image: radial-gradient(#bfdbfe 1px, transparent 1px);
+        background-size: 24px 24px;
+      }
+
+      .nav-link {
+        transition: all 0.2s ease;
+      }
+
+      .nav-link:hover {
+        color: #2563eb;
+      }
+
+      .hero {
+        min-height: calc(100vh - 76px);
+        min-height: calc(100svh - 76px);
+      }
+
+      .feature-card {
+        transition: all 0.25s ease;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(15, 23, 42, 0.07);
+      }
+    </style>
+  </head>
+
+  <body class="bg-white text-slate-800">
+    <!-- NAVBAR -->
+    <header
+      class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex h-[76px] w-full max-w-none items-center justify-between px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20"
+      >
+        <!-- LOGO -->
+        <a href="/" class="flex items-center gap-3">
+          <div
+            class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-lg font-bold text-white"
+          >
+            S
+          </div>
+
+          <div>
+            <h1 class="text-lg font-bold tracking-tight text-slate-900">
+              SIPJUT
+            </h1>
+            <p class="text-[10px] font-medium text-slate-500">
+              Sistem Penyetoran Judul
+            </p>
+          </div>
+        </a>
+
+        <!-- DESKTOP NAVIGATION -->
+        <nav class="hidden items-center gap-8 md:flex">
+          <a
+            href="#beranda"
+            class="nav-link text-sm font-medium text-slate-600"
+          >
+            Beranda
+          </a>
+
+          <a
+            href="#tentang"
+            class="nav-link text-sm font-medium text-slate-600"
+          >
+            Tentang
+          </a>
+
+          <a href="#alur" class="nav-link text-sm font-medium text-slate-600">
+            Alur Pengajuan
+          </a>
+
+          <a
+            href="#informasi"
+            class="nav-link text-sm font-medium text-slate-600"
+          >
+            Informasi
+          </a>
+        </nav>
+
+        <!-- DESKTOP BUTTON -->
+        <div class="hidden items-center gap-3 md:flex">
+          <a
+            href="mahasiswa/cek-status.html"
+            class="rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+          >
+            Cek Status
+          </a>
+
+          <a
+            href="mahasiswa/pengajuan.html"
+            class="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+          >
+            Ajukan Judul
+          </a>
+        </div>
+
+        <!-- MOBILE BUTTON -->
+        <button
+          id="mobile-menu-button"
+          class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 md:hidden"
+          aria-label="Buka menu"
+          aria-expanded="false"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- MOBILE NAVIGATION -->
+      <div
+        id="mobile-menu"
+        class="hidden border-t border-slate-100 bg-white px-5 py-4 md:hidden"
+      >
+        <nav class="flex flex-col gap-4">
+          <a
+            href="#beranda"
+            class="nav-link text-sm font-medium text-slate-600"
+          >
+            Beranda
+          </a>
+
+          <a
+            href="#tentang"
+            class="nav-link text-sm font-medium text-slate-600"
+          >
+            Tentang
+          </a>
+
+          <a href="#alur" class="nav-link text-sm font-medium text-slate-600">
+            Alur Pengajuan
+          </a>
+
+          <a
+            href="#informasi"
+            class="nav-link text-sm font-medium text-slate-600"
+          >
+            Informasi
+          </a>
+
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <a
+              href="mahasiswa/cek-status.html"
+              class="rounded-lg border border-slate-200 px-3 py-2.5 text-center text-sm font-semibold text-slate-700"
+            >
+              Cek Status
+            </a>
+
+            <a
+              href="mahasiswa/pengajuan.html"
+              class="rounded-lg bg-blue-600 px-3 py-2.5 text-center text-sm font-semibold text-white"
+            >
+              Ajukan Judul
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section
+      data-aos="fade-up"
+      data-aos-duration="900"
+      id="beranda"
+      class="hero relative overflow-hidden bg-slate-50"
+    >
+      <div class="hero-pattern absolute inset-0 opacity-40"></div>
+
+      <div
+        class="relative mx-auto grid w-full max-w-none items-center gap-12 px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 py-20 lg:grid-cols-2 lg:px-8 lg:py-28"
+      >
+        <!-- HERO CONTENT -->
+        <div>
+          <div
+            class="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2"
+          >
+            <span class="h-2 w-2 rounded-full bg-blue-600"></span>
+            <span class="text-xs font-semibold text-blue-700">
+              Laboratorium Teknik Informatika
+            </span>
+          </div>
+
+          <h2
+            class="max-w-2xl text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl"
+          >
+            Pengajuan Judul Tugas Besar
+            <span class="text-blue-600"> Lebih Mudah dan Terstruktur </span>
+          </h2>
+
+          <p
+            class="mt-6 max-w-xl text-sm leading-7 text-slate-600 sm:text-base"
+          >
+            SIPJUT merupakan sistem informasi berbasis web yang membantu
+            mahasiswa melakukan penyetoran alternatif judul tugas besar,
+            memantau proses pemeriksaan, serta melihat hasil keputusan secara
+            online.
+          </p>
+
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a
+              href="mahasiswa/pengajuan.html"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700"
+            >
+              Mulai Pengajuan
+
+            </a>
+
+            <a
+              href="mahasiswa/cek-status.html"
+              class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-7 py-3.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
+            >
+              Pantau Pengajuan
+            </a>
+          </div>
+        </div>
+
+        <!-- HERO ILLUSTRATION -->
+        <div class="relative mx-auto w-full max-w-lg">
+          <div
+            class="absolute -right-5 -top-5 h-32 w-32 rounded-full bg-blue-200/50 blur-3xl"
+          ></div>
+          <div
+            class="absolute -bottom-5 -left-5 h-32 w-32 rounded-full bg-cyan-200/50 blur-3xl"
+          ></div>
+
+          <div
+            class="relative rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/60 sm:p-8"
+          >
+            <div
+              class="flex items-center justify-between border-b border-slate-100 pb-5"
+            >
+              <div>
+                <p class="text-xs font-medium text-slate-500">
+                  Sistem Pengajuan
+                </p>
+                <h3 class="mt-1 text-lg font-bold text-slate-900">
+                  Dashboard Mahasiswa
+                </h3>
+              </div>
+
+              <div
+                class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="23"
+                  height="23"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="mt-6 space-y-4">
+              <div class="rounded-xl border border-slate-100 bg-slate-50 p-4">
+                <div class="flex items-center justify-between">
+                  <p class="text-xs font-semibold text-slate-600">
+                    Data Kelompok
+                  </p>
+                  <span
+                    class="rounded-full bg-blue-100 px-2.5 py-1 text-[10px] font-semibold text-blue-700"
+                  >
+                    Lengkap
+                  </span>
+                </div>
+
+                <div class="mt-3 space-y-2">
+                  <div class="h-2 w-3/4 rounded-full bg-slate-200"></div>
+                  <div class="h-2 w-1/2 rounded-full bg-slate-200"></div>
+                </div>
+              </div>
+
+              <div class="rounded-xl border border-slate-100 bg-white p-4">
+                <p class="text-xs font-semibold text-slate-600">
+                  Alternatif Judul
+                </p>
+
+                <div class="mt-3 space-y-3">
+                  <div class="flex items-center gap-3">
+                    <span
+                      class="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-100 text-xs font-bold text-blue-700"
+                    >
+                      1
+                    </span>
+                    <div class="h-2 flex-1 rounded-full bg-slate-200"></div>
+                    <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+                  </div>
+
+                  <div class="flex items-center gap-3">
+                    <span
+                      class="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-100 text-xs font-bold text-blue-700"
+                    >
+                      2
+                    </span>
+                    <div class="h-2 flex-1 rounded-full bg-slate-200"></div>
+                    <span class="h-2 w-2 rounded-full bg-blue-500"></span>
+                  </div>
+
+                  <div class="flex items-center gap-3">
+                    <span
+                      class="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-100 text-xs font-bold text-blue-700"
+                    >
+                      3
+                    </span>
+                    <div class="h-2 flex-1 rounded-full bg-slate-200"></div>
+                    <span class="h-2 w-2 rounded-full bg-slate-300"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="flex items-center gap-3 rounded-xl bg-blue-600 p-4 text-white"
+              >
+                <div
+                  class="flex h-10 w-10 items-center justify-center rounded-lg bg-white/20"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="21"
+                    height="21"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 8v4l3 2" />
+                    <circle cx="12" cy="12" r="10" />
+                  </svg>
+                </div>
+
+                <div>
+                  <p class="text-xs text-blue-100">Pemantauan Pengajuan</p>
+                  <p class="mt-0.5 text-sm font-semibold">Melalui Kode Akses</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section
+      data-aos="fade-up"
+      data-aos-duration="800"
+      id="tentang"
+      class="py-20"
+    >
+      <div
+        class="mx-auto w-full max-w-none px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20"
+      >
+        <div class="mx-auto max-w-2xl text-center">
+          <span
+            class="text-xs font-bold uppercase tracking-widest text-blue-600"
+          >
+            Tentang SIPJUT
+          </span>
+
+          <h2 class="mt-3 text-2xl font-bold text-slate-900 sm:text-3xl">
+            Satu Sistem untuk Proses Pengajuan yang Lebih Terarah
+          </h2>
+
+          <p class="mt-4 text-sm leading-7 text-slate-500">
+            Seluruh proses penyetoran dan pemeriksaan alternatif judul tugas
+            besar dilakukan melalui satu sistem yang terintegrasi.
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-6 md:grid-cols-3">
+          <!-- CARD 1 -->
+          <div
+            data-aos="fade-up"
+            data-aos-delay="100"
+            class="feature-card rounded-2xl border border-slate-200 bg-white p-7"
+          >
+            <div
+              class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                />
+                <path d="M14 2v6h6" />
+                <path d="M8 13h8M8 17h8" />
+              </svg>
+            </div>
+
+            <h3 class="mt-5 text-base font-bold text-slate-900">
+              Pengajuan Online
+            </h3>
+
+            <p class="mt-3 text-sm leading-7 text-slate-500">
+              Mahasiswa dapat menyetorkan tiga alternatif judul tugas besar
+              beserta informasi kelompok secara online.
+            </p>
+          </div>
+
+          <!-- CARD 2 -->
+          <div
+            data-aos="fade-up"
+            data-aos-delay="100"
+            class="feature-card rounded-2xl border border-slate-200 bg-white p-7"
+          >
+            <div
+              class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 6v6l4 2" />
+              </svg>
+            </div>
+
+            <h3 class="mt-5 text-base font-bold text-slate-900">
+              Pemantauan Status
+            </h3>
+
+            <p class="mt-3 text-sm leading-7 text-slate-500">
+              Mahasiswa dapat memantau proses pemeriksaan dan mengetahui
+              perkembangan setiap alternatif judul.
+            </p>
+          </div>
+
+          <!-- CARD 3 -->
+          <div
+            data-aos="fade-up"
+            data-aos-delay="100"
+            class="feature-card rounded-2xl border border-slate-200 bg-white p-7"
+          >
+            <div
+              class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </div>
+
+            <h3 class="mt-5 text-base font-bold text-slate-900">Kode Akses</h3>
+
+            <p class="mt-3 text-sm leading-7 text-slate-500">
+              Akses kembali informasi pengajuan menggunakan kode akses tanpa
+              perlu membuat akun mahasiswa.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLOW -->
+    <section
+      data-aos="fade-up"
+      data-aos-duration="800"
+      id="alur"
+      class="bg-slate-50 py-20"
+    >
+      <div
+        class="mx-auto w-full max-w-none px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20"
+      >
+        <div class="text-center">
+          <span
+            class="text-xs font-bold uppercase tracking-widest text-blue-600"
+          >
+            Alur Pengajuan
+          </span>
+
+          <h2 class="mt-3 text-2xl font-bold text-slate-900 sm:text-3xl">
+            Bagaimana Cara Mengajukan Judul?
+          </h2>
+
+          <p class="mt-4 text-sm text-slate-500">
+            Ikuti tahapan pengajuan judul tugas besar berikut.
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-8 md:grid-cols-4">
+          <div data-aos="fade-up" data-aos-delay="100" class="text-center">
+            <div
+              class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600 text-lg font-bold text-white shadow-lg shadow-blue-600/20"
+            >
+              01
+            </div>
+
+            <h3 class="mt-5 text-sm font-bold text-slate-900">
+              Isi Data Kelompok
+            </h3>
+
+            <p class="mt-2 text-xs leading-6 text-slate-500">
+              Lengkapi data mata kuliah, kelas, dan anggota kelompok.
+            </p>
+          </div>
+
+          <div data-aos="fade-up" data-aos-delay="100" class="text-center">
+            <div
+              class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600 text-lg font-bold text-white shadow-lg shadow-blue-600/20"
+            >
+              02
+            </div>
+
+            <h3 class="mt-5 text-sm font-bold text-slate-900">
+              Masukkan Judul
+            </h3>
+
+            <p class="mt-2 text-xs leading-6 text-slate-500">
+              Masukkan tiga alternatif judul beserta deskripsinya.
+            </p>
+          </div>
+
+          <div data-aos="fade-up" data-aos-delay="100" class="text-center">
+            <div
+              class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600 text-lg font-bold text-white shadow-lg shadow-blue-600/20"
+            >
+              03
+            </div>
+
+            <h3 class="mt-5 text-sm font-bold text-slate-900">
+              Simpan Kode Akses
+            </h3>
+
+            <p class="mt-2 text-xs leading-6 text-slate-500">
+              Simpan kode akses sebagai kunci untuk memantau pengajuan.
+            </p>
+          </div>
+
+          <div data-aos="fade-up" data-aos-delay="100" class="text-center">
+            <div
+              class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600 text-lg font-bold text-white shadow-lg shadow-blue-600/20"
+            >
+              04
+            </div>
+
+            <h3 class="mt-5 text-sm font-bold text-slate-900">Pantau Hasil</h3>
+
+            <p class="mt-2 text-xs leading-6 text-slate-500">
+              Periksa status, catatan pemeriksaan, dan hasil keputusan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFORMATION -->
+    <section
+      data-aos="fade-up"
+      data-aos-duration="800"
+      id="informasi"
+      class="py-20"
+    >
+      <div
+        class="mx-auto w-full max-w-none px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20"
+      >
+        <div class="grid items-center gap-10 lg:grid-cols-2">
+          <div>
+            <span
+              class="text-xs font-bold uppercase tracking-widest text-blue-600"
+            >
+              Informasi Pengajuan
+            </span>
+
+            <h2 class="mt-3 text-2xl font-bold text-slate-900 sm:text-3xl">
+              Perhatikan Ketentuan Sebelum Mengajukan
+            </h2>
+
+            <p class="mt-4 text-sm leading-7 text-slate-500">
+              Pastikan seluruh informasi kelompok dan alternatif judul telah
+              disiapkan sebelum melakukan penyetoran.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <div
+              data-aos="fade-left"
+              data-aos-delay="100"
+              class="flex gap-4 rounded-xl border border-slate-200 p-5"
+            >
+              <div
+                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-sm font-bold text-blue-600"
+              >
+                01
+              </div>
+
+              <div>
+                <h3 class="text-sm font-semibold text-slate-900">
+                  Jumlah Anggota
+                </h3>
+
+                <p class="mt-1 text-xs leading-6 text-slate-500">
+                  Setiap kelompok terdiri dari 2 sampai 3 mahasiswa.
+                </p>
+              </div>
+            </div>
+
+            <div
+              data-aos="fade-left"
+              data-aos-delay="100"
+              class="flex gap-4 rounded-xl border border-slate-200 p-5"
+            >
+              <div
+                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-sm font-bold text-blue-600"
+              >
+                02
+              </div>
+
+              <div>
+                <h3 class="text-sm font-semibold text-slate-900">
+                  Alternatif Judul
+                </h3>
+
+                <p class="mt-1 text-xs leading-6 text-slate-500">
+                  Setiap kelompok wajib mengajukan tiga alternatif judul.
+                </p>
+              </div>
+            </div>
+
+            <div
+              data-aos="fade-left"
+              data-aos-delay="100"
+              class="flex gap-4 rounded-xl border border-slate-200 p-5"
+            >
+              <div
+                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-sm font-bold text-blue-600"
+              >
+                03
+              </div>
+
+              <div>
+                <h3 class="text-sm font-semibold text-slate-900">
+                  Data Anggota
+                </h3>
+
+                <p class="mt-1 text-xs leading-6 text-slate-500">
+                  Pastikan NIM setiap anggota benar dan tidak duplikat.
+                </p>
+              </div>
+            </div>
+
+            <div
+              data-aos="fade-left"
+              data-aos-delay="100"
+              class="flex gap-4 rounded-xl border border-slate-200 p-5"
+            >
+              <div
+                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-sm font-bold text-blue-600"
+              >
+                04
+              </div>
+
+              <div>
+                <h3 class="text-sm font-semibold text-slate-900">Kode Akses</h3>
+
+                <p class="mt-1 text-xs leading-6 text-slate-500">
+                  Simpan kode akses dengan aman dan jangan membagikannya kepada
+                  orang lain.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section
+      data-aos="zoom-in-up"
+      data-aos-duration="900"
+      class="px-5 pb-20 lg:px-8"
+    >
+      <div
+        class="mx-auto w-full max-w-none overflow-hidden rounded-3xl bg-blue-600 px-7 py-12 text-center sm:px-12"
+      >
+        <h2 class="text-2xl font-bold text-white sm:text-3xl">
+          Siap Mengajukan Judul Tugas Besar?
+        </h2>
+
+        <p class="mx-auto mt-4 max-w-2xl text-sm leading-7 text-blue-100">
+          Mulai proses penyetoran judul tugas besar secara online melalui sistem
+          SIPJUT.
+        </p>
+
+        <a
+          href="mahasiswa/pengajuan.html"
+          class="mt-8 inline-flex items-center justify-center rounded-xl bg-white px-7 py-3.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
+        >
+          Mulai Pengajuan Sekarang
+        </a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-200 bg-slate-50">
+      <div
+        class="mx-auto flex w-full max-w-none flex-col gap-5 px-5 py-8 md:flex-row md:items-center md:justify-between lg:px-8"
+      >
+        <div class="flex items-center gap-3">
+          <div
+            class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-600 font-bold text-white"
+          >
+            S
+          </div>
+
+          <div>
+            <p class="text-sm font-bold text-slate-900">SIPJUT</p>
+
+            <p class="text-xs text-slate-500">
+              Sistem Informasi Penyetoran Judul Tugas Besar
+            </p>
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-500">
+          &copy; 2026 SIPJUT. Laboratorium Teknik Informatika.
+        </p>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- MOBILE MENU SCRIPT -->
+    <script>
+      const mobileMenuButton = document.getElementById("mobile-menu-button");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      mobileMenuButton.addEventListener("click", () => {
+        const isHidden = mobileMenu.classList.toggle("hidden");
+
+        mobileMenuButton.setAttribute("aria-expanded", String(!isHidden));
+      });
+
+      document.querySelectorAll("#mobile-menu a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+          mobileMenuButton.setAttribute("aria-expanded", "false");
+        });
+      });
+    </script>
+
+    <script>
+      AOS.init({
+        duration: 800,
+        easing: "ease-out-cubic",
+        once: true,
+        offset: 80,
+        mirror: false,
+      });
+    </script>
+  </body>
+</html>

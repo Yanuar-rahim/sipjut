@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2563eb" />
+
+    <title>Data Mata Kuliah - SIPJUT</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+      }
+
+      .sidebar {
+        transition: transform 0.3s ease;
+      }
+
+      .nav-link {
+        transition: all 0.2s ease;
+      }
+
+      .nav-link:hover {
+        background: #eff6ff;
+        color: #2563eb;
+      }
+
+      .nav-link.active {
+        background: #2563eb;
+        color: white;
+      }
+
+      .modal {
+        display: none;
+      }
+
+      .modal.show {
+        display: flex;
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen bg-slate-50 text-slate-800">
+    <!-- Overlay Mobile -->
+    <div
+      id="sidebar-overlay"
+      class="fixed inset-0 z-40 hidden bg-slate-950/40 md:hidden"
+    ></div>
+
+    <!-- Sidebar -->
+    <aside
+      id="sidebar"
+      class="sidebar fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col border-r border-slate-200 bg-white md:translate-x-0"
+    >
+      <!-- Logo -->
+      <div
+        class="flex h-[76px] items-center justify-between border-b border-slate-100 px-6"
+      >
+        <a href="dashboard.html" class="flex items-center gap-3">
+          <div
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-lg font-bold text-white"
+          >
+            S
+          </div>
+
+          <div>
+            <h1 class="text-xl font-bold text-blue-600">SIPJUT</h1>
+            <p class="text-[11px] text-slate-500">Administrator Panel</p>
+          </div>
+        </a>
+
+        <button
+          id="sidebar-close"
+          type="button"
+          class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 md:hidden"
+          aria-label="Tutup navigasi"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="m18 6-12 12M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Navigation -->
+      <div class="flex-1 overflow-y-auto px-4 py-6">
+        <p
+          class="mb-3 px-3 text-[10px] font-semibold uppercase tracking-widest text-slate-400"
+        >
+          Menu Utama
+        </p>
+
+        <nav class="space-y-1">
+          <a
+            href="dashboard.html"
+            class="nav-link flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-slate-600"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="3" width="7" height="9" rx="1" />
+              <rect x="14" y="3" width="7" height="5" rx="1" />
+              <rect x="14" y="12" width="7" height="9" rx="1" />
+              <rect x="3" y="16" width="7" height="5" rx="1" />
+            </svg>
+            Dashboard
+          </a>
+
+          <a
+            href="courses.html"
+            class="nav-link active flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path
+                d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"
+              />
+            </svg>
+            Data Mata Kuliah
+          </a>
+
+          <a
+            href="classes.html"
+            class="nav-link flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-slate-600"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4" />
+              <path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01" />
+            </svg>
+            Data Kelas
+          </a>
+
+          <a
+            href="periods.html"
+            class="nav-link flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-slate-600"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="4" width="18" height="17" rx="2" />
+              <path d="M16 2v4M8 2v4M3 10h18" />
+            </svg>
+            Periode Pengajuan
+          </a>
+
+          <a
+            href="submissions.html"
+            class="nav-link flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-slate-600"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"
+              />
+              <path d="M14 2v6h6M8 13h8M8 17h8" />
+            </svg>
+            Pengajuan Judul
+          </a>
+        </nav>
+
+        <p
+          class="mb-3 mt-8 px-3 text-[10px] font-semibold uppercase tracking-widest text-slate-400"
+        >
+          Lainnya
+        </p>
+
+        <nav class="space-y-1">
+          <a
+            href="reports.html"
+            class="nav-link flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-slate-600"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 3v18h18" />
+              <path d="m19 9-5 5-4-4-5 5" />
+            </svg>
+            Laporan
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="border-t border-slate-100 p-4">
+        <div class="rounded-xl bg-blue-50 p-4">
+          <p class="text-xs font-semibold text-blue-700">SIPJUT</p>
+          <p class="mt-1 text-[11px] leading-relaxed text-slate-500">
+            Laboratorium Teknik Informatika.
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="min-h-screen md:ml-72">
+      <!-- Topbar -->
+      <header
+        class="sticky top-0 z-30 flex h-[76px] items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-6 lg:px-8"
+      >
+        <div class="flex items-center gap-3">
+          <button
+            id="sidebar-toggle"
+            type="button"
+            class="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 md:hidden"
+            aria-label="Buka navigasi"
+            aria-expanded="false"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+
+          <div>
+            <h2 class="text-base font-semibold text-slate-900 sm:text-lg">
+              Data Mata Kuliah
+            </h2>
+            <p class="hidden text-xs text-slate-500 sm:block">
+              Pengelolaan data mata kuliah
+            </p>
+          </div>
+        </div>
+
+        <!-- Admin Profile -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="hidden text-right sm:block">
+            <p id="admin-name" class="text-xs font-semibold text-slate-800">
+              Memuat admin...
+            </p>
+
+            <p id="admin-email" class="text-[11px] text-slate-500">
+              Memuat email...
+            </p>
+          </div>
+
+          <!-- Avatar satu huruf -->
+          <div
+            id="admin-avatar"
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100 text-sm font-semibold text-blue-700"
+            title="Admin Utama"
+          >
+            A
+          </div>
+
+          <!-- Logout -->
+          <button
+            id="logout-button"
+            type="button"
+            aria-label="Logout"
+            title="Logout"
+            class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-red-200 text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50 sm:h-auto sm:w-auto sm:gap-2 sm:px-3 sm:py-2"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <path d="M16 17l5-5-5-5" />
+              <path d="M21 12H9" />
+            </svg>
+
+            <span class="hidden text-xs font-medium sm:inline"> Logout </span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="mx-auto max-w-8xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        <!-- Heading -->
+        <section
+          class="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
+        >
+          <div>
+            <h1 class="text-xl font-bold text-slate-900 sm:text-2xl">
+              Data Mata Kuliah
+            </h1>
+
+            <p class="mt-2 text-sm text-slate-500">
+              Kelola daftar mata kuliah untuk kebutuhan pengajuan judul tugas
+              besar.
+            </p>
+          </div>
+
+          <button
+            id="add-course-button"
+            type="button"
+            class="inline-flex w-fit items-center gap-2 rounded-lg bg-blue-600 px-4 py-3 text-xs font-medium text-white transition hover:bg-blue-700"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            Tambah Mata Kuliah
+          </button>
+        </section>
+
+        <!-- Statistics -->
+        <section class="mb-7 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div class="rounded-xl border border-slate-200 bg-white p-5">
+            <p class="text-xs text-slate-500">Total Mata Kuliah</p>
+            <h3
+              id="total-courses"
+              class="mt-2 text-2xl font-bold text-slate-900"
+            >
+              0
+            </h3>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-white p-5">
+            <p class="text-xs text-slate-500">Mata Kuliah Aktif</p>
+            <h3
+              id="active-courses"
+              class="mt-2 text-2xl font-bold text-green-600"
+            >
+              0
+            </h3>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-white p-5">
+            <p class="text-xs text-slate-500">Mata Kuliah Nonaktif</p>
+            <h3
+              id="inactive-courses"
+              class="mt-2 text-2xl font-bold text-slate-500"
+            >
+              0
+            </h3>
+          </div>
+        </section>
+
+        <!-- Course Table -->
+        <section
+          class="overflow-hidden rounded-xl border border-slate-200 bg-white"
+        >
+          <div
+            class="flex flex-col justify-between gap-4 border-b border-slate-200 p-5 sm:flex-row sm:items-center"
+          >
+            <div>
+              <h3 class="text-sm font-semibold text-slate-900">
+                Daftar Mata Kuliah
+              </h3>
+
+              <p class="mt-1 text-xs text-slate-500">
+                Informasi mata kuliah yang tersimpan di sistem.
+              </p>
+            </div>
+
+            <input
+              id="search-course"
+              type="search"
+              placeholder="Cari mata kuliah..."
+              class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-xs outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 sm:w-72"
+            />
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[850px] text-left text-xs">
+              <thead
+                class="border-b border-slate-200 bg-slate-50 text-slate-500"
+              >
+                <tr>
+                  <th class="px-5 py-4 font-medium">No.</th>
+                  <th class="px-5 py-4 font-medium">Kode Mata Kuliah</th>
+                  <th class="px-5 py-4 font-medium">Nama Mata Kuliah</th>
+                  <th class="px-5 py-4 font-medium">SKS</th>
+                  <th class="px-5 py-4 font-medium">Semester</th>
+                  <th class="px-5 py-4 font-medium">Status</th>
+                  <th class="px-5 py-4 text-center font-medium">Aksi</th>
+                </tr>
+              </thead>
+
+              <tbody id="courses-table-body" class="divide-y divide-slate-100">
+                <tr>
+                  <td colspan="7" class="px-5 py-12 text-center text-slate-400">
+                    Memuat data mata kuliah...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="border-t border-slate-200 px-5 py-4">
+            <p class="text-[11px] text-slate-400">
+              Data mata kuliah dikelola oleh Admin Utama.
+            </p>
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-10 border-t border-slate-200 py-5">
+          <p class="text-center text-xs text-slate-400">
+            © 2026 SIPJUT - Laboratorium Teknik Informatika
+          </p>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Modal Form -->
+    <div
+      id="course-modal"
+      class="modal fixed inset-0 z-[60] items-center justify-center bg-slate-950/40 p-4"
+    >
+      <div
+        class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl bg-white shadow-xl"
+      >
+        <div
+          class="flex items-center justify-between border-b border-slate-100 p-5"
+        >
+          <div>
+            <h3 id="modal-title" class="text-sm font-semibold text-slate-900">
+              Tambah Mata Kuliah
+            </h3>
+
+            <p class="mt-1 text-xs text-slate-500">
+              Lengkapi informasi mata kuliah.
+            </p>
+          </div>
+
+          <button
+            id="close-modal"
+            type="button"
+            class="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+            aria-label="Tutup modal"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="m18 6-12 12M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="course-form" class="space-y-4 p-5">
+          <input type="hidden" id="course-id" />
+
+          <!-- Kode Mata Kuliah -->
+          <div>
+            <label
+              for="course-code"
+              class="mb-2 block text-xs font-medium text-slate-700"
+            >
+              Kode Mata Kuliah
+            </label>
+
+            <input
+              id="course-code"
+              type="text"
+              maxlength="20"
+              required
+              placeholder="Contoh: IF301"
+              class="w-full rounded-lg border border-slate-200 px-4 py-3 text-xs outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            />
+          </div>
+
+          <!-- Nama Mata Kuliah -->
+          <div>
+            <label
+              for="course-name"
+              class="mb-2 block text-xs font-medium text-slate-700"
+            >
+              Nama Mata Kuliah
+            </label>
+
+            <input
+              id="course-name"
+              type="text"
+              maxlength="100"
+              required
+              placeholder="Contoh: Pemrograman Web"
+              class="w-full rounded-lg border border-slate-200 px-4 py-3 text-xs outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            />
+          </div>
+
+          <!-- SKS dan Semester -->
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label
+                for="course-sks"
+                class="mb-2 block text-xs font-medium text-slate-700"
+              >
+                Jumlah SKS
+              </label>
+
+              <select
+                id="course-sks"
+                required
+                class="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-xs outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              >
+                <option value="">Pilih SKS</option>
+                <option value="1">1 SKS</option>
+                <option value="2">2 SKS</option>
+                <option value="3">3 SKS</option>
+                <option value="4">4 SKS</option>
+                <option value="5">5 SKS</option>
+                <option value="6">6 SKS</option>
+              </select>
+            </div>
+
+            <div>
+              <label
+                for="course-semester"
+                class="mb-2 block text-xs font-medium text-slate-700"
+              >
+                Semester
+              </label>
+
+              <select
+                id="course-semester"
+                required
+                class="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-xs outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              >
+                <option value="">Pilih Semester</option>
+                <option value="1">Semester 1</option>
+                <option value="2">Semester 2</option>
+                <option value="3">Semester 3</option>
+                <option value="4">Semester 4</option>
+                <option value="5">Semester 5</option>
+                <option value="6">Semester 6</option>
+                <option value="7">Semester 7</option>
+                <option value="8">Semester 8</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Status -->
+          <div>
+            <label
+              for="course-status"
+              class="mb-2 block text-xs font-medium text-slate-700"
+            >
+              Status
+            </label>
+
+            <select
+              id="course-status"
+              class="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-xs outline-none focus:border-blue-500"
+            >
+              <option value="active">Aktif</option>
+              <option value="inactive">Nonaktif</option>
+            </select>
+          </div>
+
+          <!-- Form Error -->
+          <div
+            id="form-error"
+            class="hidden rounded-lg bg-red-50 p-3 text-xs text-red-600"
+          ></div>
+
+          <!-- Buttons -->
+          <div class="flex flex-col-reverse gap-3 pt-2 sm:flex-row">
+            <button
+              id="cancel-modal"
+              type="button"
+              class="flex-1 rounded-lg border border-slate-200 px-4 py-3 text-xs font-medium text-slate-600 transition hover:bg-slate-50"
+            >
+              Batal
+            </button>
+
+            <button
+              id="save-course-button"
+              type="submit"
+              class="flex-1 rounded-lg bg-blue-600 px-4 py-3 text-xs font-medium text-white transition hover:bg-blue-700"
+            >
+              Simpan Data
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Notification -->
+    <div
+      id="notification"
+      class="fixed bottom-5 right-5 z-[70] hidden max-w-sm rounded-xl px-5 py-4 text-xs shadow-lg"
+    ></div>
+
+    <!-- Sidebar Mobile -->
+    <script>
+      const sidebar = document.getElementById("sidebar");
+      const overlay = document.getElementById("sidebar-overlay");
+      const toggleButton = document.getElementById("sidebar-toggle");
+      const closeButton = document.getElementById("sidebar-close");
+
+      function openSidebar() {
+        sidebar.classList.remove("-translate-x-full");
+        overlay.classList.remove("hidden");
+
+        toggleButton.setAttribute("aria-expanded", "true");
+        document.body.classList.add("overflow-hidden");
+      }
+
+      function closeSidebar() {
+        sidebar.classList.add("-translate-x-full");
+        overlay.classList.add("hidden");
+
+        toggleButton.setAttribute("aria-expanded", "false");
+        document.body.classList.remove("overflow-hidden");
+      }
+
+      toggleButton.addEventListener("click", openSidebar);
+      closeButton.addEventListener("click", closeSidebar);
+      overlay.addEventListener("click", closeSidebar);
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          closeSidebar();
+        }
+      });
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Firebase dan Courses -->
+    <script type="module" src="../assets/js/admin/courses.js"></script>
+  </body>
+</html>

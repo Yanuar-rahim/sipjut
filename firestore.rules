@@ -1,0 +1,251 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ==========================================
+    // ADMIN UTAMA
+    // ==========================================
+
+    function isAdmin() {
+      return request.auth != null
+        && exists(
+          /databases/$(database)/documents/admins/$(request.auth.uid)
+        )
+        && get(
+          /databases/$(database)/documents/admins/$(request.auth.uid)
+        ).data.role == "admin"
+        && get(
+          /databases/$(database)/documents/admins/$(request.auth.uid)
+        ).data.active == true
+        && get(
+          /databases/$(database)/documents/admins/$(request.auth.uid)
+        ).data.email == request.auth.token.email;
+    }
+
+    // ==========================================
+    // VALIDASI PENGAJUAN PUBLIK
+    // ==========================================
+
+    function validPublicSubmission(submissionId) {
+      let data = request.resource.data;
+
+      return submissionId.matches('^[A-Za-z0-9_-]{43}$')
+
+        && data.keys().hasAll([
+          "course_id",
+          "class_id",
+          "period_id",
+          "course_snapshot",
+          "class_snapshot",
+          "period_snapshot",
+          "group_name",
+          "members",
+          "titles",
+          "submission_status",
+          "total_titles",
+          "attempt_number",
+          "previous_submission_id",
+          "submitted_at",
+          "updated_at"
+        ])
+
+        && data.keys().hasOnly([
+          "course_id",
+          "class_id",
+          "period_id",
+          "course_snapshot",
+          "class_snapshot",
+          "period_snapshot",
+          "group_name",
+          "members",
+          "titles",
+          "submission_status",
+          "total_titles",
+          "attempt_number",
+          "previous_submission_id",
+          "submitted_at",
+          "updated_at"
+        ])
+
+        && data.course_id is string
+        && data.class_id is string
+        && data.period_id is string
+
+        && data.group_name is string
+        && data.group_name.size() >= 2
+        && data.group_name.size() <= 100
+
+        && data.members is list
+        && data.members.size() >= 2
+        && data.members.size() <= 3
+
+        && data.titles is list
+        && data.titles.size() == 3
+
+        && data.submission_status == "pending"
+        && data.total_titles == 3
+        && data.attempt_number == 1
+        && data.previous_submission_id == null
+
+        && data.course_snapshot is map
+        && data.class_snapshot is map
+        && data.period_snapshot is map
+
+        && data.submitted_at is timestamp
+        && data.updated_at is timestamp
+
+        // Mata kuliah harus aktif.
+        && exists(
+          /databases/$(database)/documents/courses/$(data.course_id)
+        )
+        && get(
+          /databases/$(database)/documents/courses/$(data.course_id)
+        ).data.status == "active"
+
+        // Kelas harus aktif dan sesuai mata kuliah.
+        && exists(
+          /databases/$(database)/documents/classes/$(data.class_id)
+        )
+        && get(
+          /databases/$(database)/documents/classes/$(data.class_id)
+        ).data.active == true
+
+        && get(
+          /databases/$(database)/documents/classes/$(data.class_id)
+        ).data.course_id == data.course_id
+
+        // Periode harus aktif.
+        && exists(
+          /databases/$(database)/documents/periods/$(data.period_id)
+        )
+        && get(
+          /databases/$(database)/documents/periods/$(data.period_id)
+        ).data.active == true;
+    }
+
+    // ==========================================
+    // ADMIN
+    // ==========================================
+
+    match /admins/{adminId} {
+
+      // Admin hanya dapat membaca dokumennya sendiri.
+      allow get: if request.auth != null
+                 && request.auth.uid == adminId;
+
+      // Pengelolaan admin tidak melalui aplikasi.
+      allow list, create, update, delete: if false;
+    }
+
+    // ==========================================
+    // MASTER DATA MATA KULIAH
+    // ==========================================
+
+    match /courses/{courseId} {
+
+      allow get, list: if isAdmin()
+                       || resource.data.status == "active";
+
+      allow create, update, delete: if isAdmin();
+    }
+
+    // ==========================================
+    // MASTER DATA KELAS
+    // ==========================================
+
+    match /classes/{classId} {
+
+      allow get, list: if isAdmin()
+                       || resource.data.active == true;
+
+      allow create, update, delete: if isAdmin();
+    }
+
+    // ==========================================
+    // MASTER DATA PERIODE
+    // ==========================================
+
+    match /periods/{periodId} {
+
+      allow get, list: if isAdmin()
+                       || resource.data.active == true;
+
+      allow create, update, delete: if isAdmin();
+    }
+
+    // ==========================================
+    // DATA PENGAJUAN
+    // ==========================================
+
+    match /submissions/{submissionId} {
+
+      // Admin dapat membaca semua pengajuan.
+      // Mahasiswa dapat membaca dokumen berdasarkan
+      // kode akses acak sepanjang 43 karakter.
+      allow get: if isAdmin()
+                 || submissionId.matches('^[A-Za-z0-9_-]{43}$');
+
+      // Hanya admin yang dapat melihat daftar pengajuan.
+      allow list: if isAdmin();
+
+      // Mahasiswa hanya dapat membuat pengajuan baru
+      // yang memenuhi validasi.
+      allow create: if validPublicSubmission(submissionId);
+
+      // Perubahan dan penghapusan hanya oleh admin.
+      allow update, delete: if isAdmin();
+
+      // Subkoleksi hanya dapat diakses admin.
+      match /{subcollection}/{documentId} {
+        allow read, write: if isAdmin();
+      }
+    }
+
+    // ==========================================
+    // GRUP
+    // ==========================================
+
+    match /groups/{groupId} {
+
+      allow read, write: if isAdmin();
+
+      match /members/{memberId} {
+        allow read, write: if isAdmin();
+      }
+    }
+
+    // ==========================================
+    // VERIFICATION LOGS
+    // ==========================================
+
+    match /verification_logs/{logId} {
+      allow read, write: if isAdmin();
+    }
+
+    // ==========================================
+    // ADMIN ACTIVITY LOGS
+    // ==========================================
+
+    match /admin_activity_logs/{logId} {
+      allow read, write: if isAdmin();
+    }
+
+    // ==========================================
+    // SYSTEM SETTINGS
+    // ==========================================
+
+    match /system_settings/{settingId} {
+      allow read, write: if isAdmin();
+    }
+
+    // ==========================================
+    // DEFAULT DENY
+    // ==========================================
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
