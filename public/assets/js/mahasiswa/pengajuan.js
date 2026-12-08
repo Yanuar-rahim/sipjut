@@ -422,9 +422,21 @@ function validateTitles() {
     ...document.querySelectorAll('textarea[name="title_name[]"]'),
   ];
 
-  if (titleInputs.length !== 3) {
+  const descriptionInputs = [
+    ...document.querySelectorAll('textarea[name="title_description[]"]'),
+  ];
+
+  const technologyInputs = [
+    ...document.querySelectorAll('textarea[name="title_technologies[]"]'),
+  ];
+
+  if (
+    titleInputs.length !== 3 ||
+    descriptionInputs.length !== 3 ||
+    technologyInputs.length !== 3
+  ) {
     showNotification(
-      "Pengajuan harus memiliki tepat 3 alternatif judul.",
+      "Setiap pengajuan harus memiliki 3 alternatif judul lengkap.",
       "error",
     );
     return false;
@@ -433,7 +445,17 @@ function validateTitles() {
   const titles = titleInputs.map((input) => input.value.trim().toLowerCase());
 
   if (titles.some((title) => !title)) {
-    showNotification("Semua alternatif judul wajib diisi.", "error");
+    showNotification("Semua nama alternatif judul wajib diisi.", "error");
+    return false;
+  }
+
+  if (descriptionInputs.some((input) => !input.value.trim())) {
+    showNotification("Gambaran singkat setiap judul wajib diisi.", "error");
+    return false;
+  }
+
+  if (technologyInputs.some((input) => !input.value.trim())) {
+    showNotification("Teknologi setiap alternatif judul wajib diisi.", "error");
     return false;
   }
 
@@ -472,15 +494,16 @@ function collectSubmissionData() {
 
   const titleNames = formData.getAll("title_name[]");
   const descriptions = formData.getAll("title_description[]");
-  const backgrounds = formData.getAll("title_background[]");
-  const objectives = formData.getAll("title_objectives[]");
   const technologies = formData.getAll("title_technologies[]");
 
   const titles = titleNames.map((name, index) => ({
     title_name: name.trim(),
     description: descriptions[index]?.trim() || "",
-    background: backgrounds[index]?.trim() || "",
-    objectives: objectives[index]?.trim() || "",
+
+    // Field lama dipertahankan kosong untuk kompatibilitas data/admin.
+    background: "",
+    objectives: "",
+
     technologies: technologies[index]?.trim() || "",
     priority: index + 1,
     verification_status: "pending",
@@ -621,6 +644,7 @@ function showAccessCode(accessCode) {
       copyButton.textContent = "Kode Berhasil Disalin";
     } catch (error) {
       console.error("Gagal menyalin kode:", error);
+
       showNotification(
         "Gagal menyalin otomatis. Silakan salin kode secara manual.",
         "error",
@@ -709,17 +733,11 @@ submissionForm?.addEventListener("submit", async (event) => {
 
     showNotification("Pengajuan berhasil disimpan ke Firebase.", "success");
 
+    // Tampilkan informasi keberhasilan dan kode akses.
     showAccessCode(accessCode);
 
-    // Form dikunci setelah berhasil agar tidak terkirim ulang
-    // secara tidak sengaja.
-    submissionForm.reset();
-
-    submissionForm
-      .querySelectorAll("input, textarea, select, button")
-      .forEach((element) => {
-        element.disabled = true;
-      });
+    // Sembunyikan seluruh form pengajuan.
+    submissionForm.classList.add("hidden");
   } catch (error) {
     console.error("Gagal menyimpan pengajuan:", error);
 
@@ -736,6 +754,7 @@ submissionForm?.addEventListener("submit", async (event) => {
     if (submitButton) {
       submitButton.disabled = false;
       submitButton.textContent = originalButtonText || "Kirim Pengajuan";
+
       submitButton.classList.remove("opacity-60", "cursor-not-allowed");
     }
   }
