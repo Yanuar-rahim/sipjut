@@ -1,4 +1,3 @@
-
 rules_version = '2';
 
 service cloud.firestore {
@@ -25,7 +24,7 @@ service cloud.firestore {
     }
 
     // ==========================================
-    // VALIDASI PENGAJUAN PUBLIK
+    // VALIDASI PENGAJUAN PUBLIK BARU
     // ==========================================
 
     function validPublicSubmission(submissionId) {
@@ -126,16 +125,224 @@ service cloud.firestore {
     }
 
     // ==========================================
+    // VALIDASI PERUBAHAN SATU ALTERNATIF JUDUL
+    // ==========================================
+
+    function validStudentTitleChange(oldTitle, newTitle) {
+      let oldRevisionCount = oldTitle.get("revision_count", 0);
+      let newRevisionCount = newTitle.get("revision_count", 0);
+
+      return oldTitle is map
+        && newTitle is map
+
+        // Status lama harus revision atau rejected.
+        && oldTitle.get("verification_status", "pending")
+            in ["revision", "rejected"]
+
+        // Field wajib pada judul baru.
+        && newTitle.keys().hasAll([
+          "title_name",
+          "description",
+          "background",
+          "objectives",
+          "technologies",
+          "verification_status",
+          "admin_notes",
+          "revision_count",
+          "is_final"
+        ])
+
+        // Hanya field judul yang boleh berubah.
+        && newTitle.diff(oldTitle)
+            .affectedKeys()
+            .hasOnly([
+              "title_name",
+              "description",
+              "background",
+              "objectives",
+              "technologies",
+              "verification_status",
+              "admin_notes",
+              "revision_count",
+              "is_final"
+            ])
+
+        // Validasi nama judul.
+        && newTitle.title_name is string
+        && newTitle.title_name.size() >= 5
+        && newTitle.title_name.size() <= 200
+
+        // Validasi deskripsi.
+        && newTitle.description is string
+        && newTitle.description.size() >= 1
+        && newTitle.description.size() <= 3000
+
+        // Validasi latar belakang.
+        && newTitle.background is string
+        && newTitle.background.size() <= 3000
+
+        // Validasi tujuan.
+        && newTitle.objectives is string
+        && newTitle.objectives.size() <= 3000
+
+        // Validasi teknologi.
+        && newTitle.technologies is list
+        && newTitle.technologies.size() >= 1
+        && newTitle.technologies.size() <= 20
+
+        // Status harus kembali menunggu.
+        && newTitle.verification_status == "pending"
+
+        // Catatan admin dikosongkan.
+        && newTitle.admin_notes == ""
+
+        // Mahasiswa tidak dapat menetapkan judul final.
+        && newTitle.is_final == false
+
+        // Jumlah revisi harus sesuai status sebelumnya.
+        && oldRevisionCount is int
+        && newRevisionCount is int
+        && newRevisionCount == (
+          oldTitle.get("verification_status", "pending") == "revision"
+            ? oldRevisionCount + 1
+            : oldRevisionCount
+        )
+
+        // Riwayat pemeriksaan tidak boleh diubah mahasiswa.
+        && newTitle.get("status_history", [])
+            == oldTitle.get("status_history", [])
+
+        // Prioritas alternatif tidak boleh diubah.
+        && newTitle.get("priority", null)
+            == oldTitle.get("priority", null);
+    }
+
+    // ==========================================
+    // HITUNG STATUS KESELURUHAN PENGAJUAN
+    // ==========================================
+
+    function calculatedSubmissionStatus(titles) {
+      return (
+        titles[0].get("is_final", false) == true
+        || titles[1].get("is_final", false) == true
+        || titles[2].get("is_final", false) == true
+      )
+        ? "approved"
+
+        : (
+            titles[0].get("verification_status", "pending") == "rejected"
+            && titles[1].get("verification_status", "pending") == "rejected"
+            && titles[2].get("verification_status", "pending") == "rejected"
+          )
+          ? "rejected"
+
+          : (
+              titles[0].get("verification_status", "pending") == "revision"
+              || titles[1].get("verification_status", "pending") == "revision"
+              || titles[2].get("verification_status", "pending") == "revision"
+            )
+            ? "revision"
+
+            : (
+                titles[0].get("verification_status", "pending") == "reviewing"
+                || titles[1].get("verification_status", "pending") == "reviewing"
+                || titles[2].get("verification_status", "pending") == "reviewing"
+              )
+              ? "reviewing"
+
+              : "pending";
+    }
+
+    // ==========================================
+    // VALIDASI UPDATE OLEH MAHASISWA
+    // ==========================================
+
+    function validStudentTitleUpdate() {
+      let oldTitles = resource.data.titles;
+      let newTitles = request.resource.data.titles;
+
+      return
+
+        // Dokumen lama dan baru harus memiliki tiga judul.
+        oldTitles is list
+        && oldTitles.size() == 3
+
+        && newTitles is list
+        && newTitles.size() == 3
+
+        // Data lain tidak boleh diubah.
+        && request.resource.data.diff(resource.data)
+            .affectedKeys()
+            .hasOnly([
+              "titles",
+              "submission_status",
+              "updated_at"
+            ])
+
+        // Waktu pembaruan menggunakan server timestamp.
+        && request.resource.data.updated_at == request.time
+
+        // Status keseluruhan harus sesuai status judul.
+        && request.resource.data.submission_status
+            == calculatedSubmissionStatus(newTitles)
+
+        // Hanya satu alternatif yang boleh berubah.
+        && (
+
+          // Alternatif pertama berubah.
+          (
+            oldTitles[0] != newTitles[0]
+
+            && oldTitles[1] == newTitles[1]
+            && oldTitles[2] == newTitles[2]
+
+            && validStudentTitleChange(
+              oldTitles[0],
+              newTitles[0]
+            )
+          )
+
+          ||
+
+          // Alternatif kedua berubah.
+          (
+            oldTitles[0] == newTitles[0]
+
+            && oldTitles[1] != newTitles[1]
+            && oldTitles[2] == newTitles[2]
+
+            && validStudentTitleChange(
+              oldTitles[1],
+              newTitles[1]
+            )
+          )
+
+          ||
+
+          // Alternatif ketiga berubah.
+          (
+            oldTitles[0] == newTitles[0]
+            && oldTitles[1] == newTitles[1]
+
+            && oldTitles[2] != newTitles[2]
+
+            && validStudentTitleChange(
+              oldTitles[2],
+              newTitles[2]
+            )
+          )
+        );
+    }
+
+    // ==========================================
     // ADMIN
     // ==========================================
 
     match /admins/{adminId} {
 
-      // Admin hanya dapat membaca dokumennya sendiri.
       allow get: if request.auth != null
                  && request.auth.uid == adminId;
 
-      // Pengelolaan admin tidak melalui aplikasi.
       allow list, create, update, delete: if false;
     }
 
@@ -182,20 +389,24 @@ service cloud.firestore {
     match /submissions/{submissionId} {
 
       // Admin dapat membaca semua pengajuan.
-      // Mahasiswa dapat membaca dokumen berdasarkan
-      // kode akses acak sepanjang 43 karakter.
+      // Mahasiswa dapat membaca menggunakan kode akses.
       allow get: if isAdmin()
                  || submissionId.matches('^[A-Za-z0-9_-]{43}$');
 
-      // Hanya admin yang dapat melihat daftar pengajuan.
+      // Daftar pengajuan hanya dapat dibaca admin.
       allow list: if isAdmin();
 
-      // Mahasiswa hanya dapat membuat pengajuan baru
-      // yang memenuhi validasi.
+      // Pengajuan baru.
       allow create: if validPublicSubmission(submissionId);
 
-      // Perubahan dan penghapusan hanya oleh admin.
-      allow update, delete: if isAdmin();
+      // Admin dapat mengelola pengajuan.
+      // Mahasiswa hanya dapat mengubah satu judul
+      // dengan status revision atau rejected.
+      allow update: if isAdmin()
+                    || validStudentTitleUpdate();
+
+      // Penghapusan hanya oleh admin.
+      allow delete: if isAdmin();
 
       // Subkoleksi hanya dapat diakses admin.
       match /{subcollection}/{documentId} {

@@ -4,7 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#2563eb" />
-
     <title>Form Pengajuan Judul - SIPJUT</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
@@ -12,7 +11,6 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
@@ -22,12 +20,8 @@
       tailwind.config = {
         theme: {
           extend: {
-            fontFamily: {
-              poppins: ["Poppins", "sans-serif"],
-            },
-            colors: {
-              primary: "#2563eb",
-            },
+            fontFamily: { poppins: ["Poppins", "sans-serif"] },
+            colors: { primary: "#2563eb" },
           },
         },
       };
@@ -47,7 +41,6 @@
         overflow-x: hidden;
       }
 
-      /* Sama seperti halaman beranda */
       .hero-pattern {
         background-image: radial-gradient(#bfdbfe 1px, transparent 1px);
         background-size: 24px 24px;
@@ -56,12 +49,10 @@
       .nav-link {
         transition: all 0.2s ease;
       }
-
       .nav-link:hover {
         color: #2563eb;
       }
 
-      /* Form */
       .form-input {
         width: 100%;
         min-width: 0;
@@ -205,14 +196,12 @@
       <div
         class="mx-auto flex h-[76px] w-full max-w-none items-center justify-between px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20"
       >
-        <!-- LOGO -->
         <a href="/" class="flex items-center gap-3">
           <div
             class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-lg font-bold text-white"
           >
             S
           </div>
-
           <div>
             <h1 class="text-lg font-bold tracking-tight text-slate-900">
               SIPJUT
@@ -223,50 +212,39 @@
           </div>
         </a>
 
-        <!-- DESKTOP NAVIGATION -->
         <nav class="hidden items-center gap-8 md:flex">
-          <a href="/" class="nav-link text-sm font-medium text-slate-600">
-            Beranda
-          </a>
-
+          <a href="/" class="nav-link text-sm font-medium text-slate-600"
+            >Beranda</a
+          >
           <a
             href="/#tentang"
             class="nav-link text-sm font-medium text-slate-600"
+            >Tentang</a
           >
-            Tentang
-          </a>
-
-          <a href="/#alur" class="nav-link text-sm font-medium text-slate-600">
-            Alur Pengajuan
-          </a>
-
+          <a href="/#alur" class="nav-link text-sm font-medium text-slate-600"
+            >Alur Pengajuan</a
+          >
           <a
             href="/#informasi"
             class="nav-link text-sm font-medium text-slate-600"
+            >Informasi</a
           >
-            Informasi
-          </a>
         </nav>
 
-        <!-- DESKTOP BUTTON -->
         <div class="hidden items-center gap-3 md:flex">
           <a
             href="cek-status.html"
             class="rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+            >Cek Status</a
           >
-            Cek Status
-          </a>
-
           <a
             href="pengajuan.html"
             class="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
             aria-current="page"
+            >Ajukan Judul</a
           >
-            Ajukan Judul
-          </a>
         </div>
 
-        <!-- MOBILE BUTTON -->
         <button
           id="mobile-menu-button"
           class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 md:hidden"
@@ -288,49 +266,40 @@
         </button>
       </div>
 
-      <!-- MOBILE NAVIGATION -->
       <div
         id="mobile-menu"
         class="hidden border-t border-slate-100 bg-white px-5 py-4 md:hidden"
       >
         <nav class="flex flex-col gap-4">
-          <a href="/" class="nav-link text-sm font-medium text-slate-600">
-            Beranda
-          </a>
-
+          <a href="/" class="nav-link text-sm font-medium text-slate-600"
+            >Beranda</a
+          >
           <a
             href="/#tentang"
             class="nav-link text-sm font-medium text-slate-600"
+            >Tentang</a
           >
-            Tentang
-          </a>
-
-          <a href="/#alur" class="nav-link text-sm font-medium text-slate-600">
-            Alur Pengajuan
-          </a>
-
+          <a href="/#alur" class="nav-link text-sm font-medium text-slate-600"
+            >Alur Pengajuan</a
+          >
           <a
             href="/#informasi"
             class="nav-link text-sm font-medium text-slate-600"
+            >Informasi</a
           >
-            Informasi
-          </a>
 
           <div class="grid grid-cols-2 gap-3 pt-2">
             <a
               href="cek-status.html"
               class="rounded-lg border border-slate-200 px-3 py-2.5 text-center text-sm font-semibold text-slate-700"
+              >Cek Status</a
             >
-              Cek Status
-            </a>
-
             <a
               href="pengajuan.html"
               class="rounded-lg bg-blue-600 px-3 py-2.5 text-center text-sm font-semibold text-white"
               aria-current="page"
+              >Ajukan Judul</a
             >
-              Ajukan Judul
-            </a>
           </div>
         </nav>
       </div>
@@ -345,15 +314,15 @@
       <div class="hero-pattern absolute inset-0 opacity-40"></div>
 
       <div
-        class="page-heading relative w-full px-5 py-12 sm:px-8 lg:px-12 lg:py-16 xl:px-16 2xl:px-20"
+        class="relative w-full px-5 py-12 sm:px-8 lg:px-12 lg:py-16 xl:px-16 2xl:px-20"
       >
         <div
           class="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2"
         >
           <span class="h-2 w-2 rounded-full bg-blue-600"></span>
-          <span class="text-xs font-semibold text-blue-700">
-            Layanan Pengajuan Online
-          </span>
+          <span class="text-xs font-semibold text-blue-700"
+            >Layanan Pengajuan Online</span
+          >
         </div>
 
         <h2
@@ -372,17 +341,17 @@
 
     <!-- MAIN -->
     <main
-      class="main-content w-full px-5 py-10 sm:px-8 lg:px-12 lg:py-14 xl:px-16 2xl:px-20"
+      class="w-full px-5 py-10 sm:px-8 lg:px-12 lg:py-14 xl:px-16 2xl:px-20"
     >
       <div
         class="grid items-start gap-8 lg:grid-cols-[1fr_340px] xl:grid-cols-[1fr_380px]"
       >
-        <!-- INFORMATION (sidebar di desktop, di atas form pada HP) -->
+        <!-- INFORMATION -->
         <aside class="lg:sticky lg:top-24 lg:order-2">
           <div
             data-aos="fade-up"
             data-aos-delay="100"
-            class="information-card rounded-2xl border border-blue-100 bg-blue-50 p-5 sm:p-6"
+            class="rounded-2xl border border-blue-100 bg-blue-50 p-5 sm:p-6"
           >
             <div class="flex items-center gap-3">
               <div
@@ -400,11 +369,9 @@
                   stroke-linejoin="round"
                 >
                   <circle cx="12" cy="12" r="10" />
-                  <path d="M12 16v-4" />
-                  <path d="M12 8h.01" />
+                  <path d="M12 16v-4M12 8h.01" />
                 </svg>
               </div>
-
               <h3 class="text-sm font-bold text-blue-900">
                 Perhatikan Sebelum Mengisi
               </h3>
@@ -415,36 +382,31 @@
                 <span
                   class="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white text-[10px] font-bold text-blue-600"
                   >1</span
-                >
-                Anggota kelompok terdiri dari 2–3 mahasiswa.
+                >Anggota kelompok terdiri dari 3–4 mahasiswa.
               </li>
               <li class="flex gap-3">
                 <span
                   class="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white text-[10px] font-bold text-blue-600"
                   >2</span
-                >
-                Setiap kelompok wajib mengajukan 3 alternatif judul.
+                >Setiap kelompok wajib mengajukan 3 alternatif judul.
               </li>
               <li class="flex gap-3">
                 <span
                   class="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white text-[10px] font-bold text-blue-600"
                   >3</span
-                >
-                Pastikan NIM seluruh anggota benar dan tidak duplikat.
+                >Pastikan NIM seluruh anggota benar dan tidak duplikat.
               </li>
               <li class="flex gap-3">
                 <span
                   class="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white text-[10px] font-bold text-blue-600"
                   >4</span
-                >
-                Tentukan satu orang sebagai ketua kelompok.
+                >Tentukan satu orang sebagai ketua kelompok.
               </li>
               <li class="flex gap-3">
                 <span
                   class="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white text-[10px] font-bold text-blue-600"
                   >5</span
-                >
-                Periksa kembali seluruh data sebelum dikirim.
+                >Periksa kembali seluruh data sebelum dikirim.
               </li>
             </ul>
           </div>
@@ -454,16 +416,13 @@
         <form id="submission-form" class="space-y-6 lg:order-1" novalidate>
           <!-- SECTION 1: DATA AKADEMIK -->
           <section data-aos="fade-up" class="section-card overflow-hidden">
-            <div
-              class="section-header border-b border-slate-100 px-5 py-5 sm:px-6"
-            >
+            <div class="border-b border-slate-100 px-5 py-5 sm:px-6">
               <div class="flex items-center gap-3">
                 <div
                   class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-sm font-bold text-blue-600"
                 >
                   01
                 </div>
-
                 <div class="min-w-0">
                   <h3 class="text-sm font-bold text-slate-900 sm:text-base">
                     Informasi Akademik
@@ -475,15 +434,13 @@
               </div>
             </div>
 
-            <div class="section-body grid gap-5 p-5 sm:p-6 md:grid-cols-2">
+            <div class="grid gap-5 p-5 sm:p-6 md:grid-cols-2">
               <div class="min-w-0">
                 <label
                   for="course-id"
                   class="mb-2 block text-xs font-semibold text-slate-700"
+                  >Mata Kuliah <span class="required">*</span></label
                 >
-                  Mata Kuliah <span class="required">*</span>
-                </label>
-
                 <select
                   id="course-id"
                   name="course_id"
@@ -492,7 +449,6 @@
                 >
                   <option value="">Pilih mata kuliah</option>
                 </select>
-
                 <p class="mt-2 text-[11px] leading-5 text-slate-400">
                   Pilihan akan dimuat dari data mata kuliah.
                 </p>
@@ -502,10 +458,8 @@
                 <label
                   for="class-id"
                   class="mb-2 block text-xs font-semibold text-slate-700"
+                  >Kelas <span class="required">*</span></label
                 >
-                  Kelas <span class="required">*</span>
-                </label>
-
                 <select
                   id="class-id"
                   name="class_id"
@@ -520,10 +474,8 @@
                 <label
                   for="period-id"
                   class="mb-2 block text-xs font-semibold text-slate-700"
+                  >Periode Pengajuan <span class="required">*</span></label
                 >
-                  Periode Pengajuan <span class="required">*</span>
-                </label>
-
                 <select
                   id="period-id"
                   name="period_id"
@@ -532,7 +484,6 @@
                 >
                   <option value="">Pilih periode pengajuan</option>
                 </select>
-
                 <p class="mt-2 text-[11px] leading-5 text-slate-400">
                   Hanya periode pengajuan yang aktif akan ditampilkan.
                 </p>
@@ -543,7 +494,7 @@
           <!-- SECTION 2: DATA KELOMPOK -->
           <section data-aos="fade-up" class="section-card overflow-hidden">
             <div
-              class="section-header flex flex-col gap-3 border-b border-slate-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6"
+              class="flex flex-col gap-3 border-b border-slate-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6"
             >
               <div class="flex items-center gap-3">
                 <div
@@ -551,7 +502,6 @@
                 >
                   02
                 </div>
-
                 <div class="min-w-0">
                   <h3 class="text-sm font-bold text-slate-900 sm:text-base">
                     Data Kelompok
@@ -564,12 +514,11 @@
 
               <span
                 class="w-fit rounded-full bg-blue-50 px-3 py-1.5 text-[11px] font-semibold text-blue-700"
+                >3–4 Anggota</span
               >
-                2–3 Anggota
-              </span>
             </div>
 
-            <div class="section-body p-5 sm:p-6">
+            <div class="p-5 sm:p-6">
               <div class="mb-6">
                 <label
                   for="group-name"
@@ -577,7 +526,6 @@
                 >
                   Nama Kelompok <span class="required">*</span>
                 </label>
-
                 <input
                   type="text"
                   id="group-name"
@@ -604,7 +552,7 @@
                 <button
                   type="button"
                   id="add-member-button"
-                  class="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-blue-200 bg-white px-4 py-2.5 text-xs font-semibold text-blue-600 transition hover:bg-blue-50"
+                  class="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-blue-200 bg-white px-4 py-2.5 text-xs font-semibold text-blue-600 transition hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -626,26 +574,38 @@
                 <!-- MEMBER 1 -->
                 <div
                   class="member-card rounded-xl border border-slate-200 p-5"
-                  data-member="1"
+                  data-member
                 >
                   <div
                     class="mb-5 flex flex-wrap items-center justify-between gap-3"
                   >
                     <div class="flex items-center gap-2">
                       <span
-                        class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 text-xs font-bold text-blue-700"
+                        class="member-number flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 text-xs font-bold text-blue-700"
+                        >1</span
                       >
-                        1
-                      </span>
-
-                      <h5 class="text-xs font-bold text-slate-800">
+                      <h5
+                        class="member-heading text-xs font-bold text-slate-800"
+                      >
                         Anggota 1
                       </h5>
                     </div>
-
                     <span
-                      class="rounded-full bg-blue-50 px-3 py-1 text-[10px] font-semibold text-blue-700"
+                      class="leader-badge inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1.5 text-[10px] font-semibold text-blue-700"
                     >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="13"
+                        height="13"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M2.5 19h19l-1.8-11-5.2 4-2.5-7-2.5 7-5.2-4L2.5 19z"
+                        />
+                        <path d="M3 21h18v1H3z" />
+                      </svg>
                       Ketua Kelompok
                     </span>
                   </div>
@@ -654,10 +614,8 @@
                     <div class="min-w-0">
                       <label
                         class="mb-2 block text-xs font-semibold text-slate-700"
+                        >Nama Lengkap <span class="required">*</span></label
                       >
-                        Nama Lengkap <span class="required">*</span>
-                      </label>
-
                       <input
                         type="text"
                         name="member_name[]"
@@ -667,14 +625,11 @@
                         required
                       />
                     </div>
-
                     <div class="min-w-0">
                       <label
                         class="mb-2 block text-xs font-semibold text-slate-700"
+                        >NIM <span class="required">*</span></label
                       >
-                        NIM <span class="required">*</span>
-                      </label>
-
                       <input
                         type="text"
                         name="member_nim[]"
@@ -686,7 +641,9 @@
                     </div>
                   </div>
 
-                  <div class="mt-5">
+                  <div
+                    class="mt-5 flex flex-wrap items-center justify-between gap-3"
+                  >
                     <label
                       class="flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-600"
                     >
@@ -699,32 +656,61 @@
                       />
                       Tetapkan sebagai ketua kelompok
                     </label>
+                    <button
+                      type="button"
+                      class="remove-member-button hidden rounded-lg border border-red-200 px-3 py-2 text-[11px] font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
+                      disabled
+                    >
+                      Hapus Anggota
+                    </button>
                   </div>
                 </div>
 
                 <!-- MEMBER 2 -->
                 <div
                   class="member-card rounded-xl border border-slate-200 p-5"
-                  data-member="2"
+                  data-member
                 >
-                  <div class="mb-5 flex items-center gap-2">
+                  <div
+                    class="mb-5 flex flex-wrap items-center justify-between gap-3"
+                  >
+                    <div class="flex items-center gap-2">
+                      <span
+                        class="member-number flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 text-xs font-bold text-blue-700"
+                        >2</span
+                      >
+                      <h5
+                        class="member-heading text-xs font-bold text-slate-800"
+                      >
+                        Anggota 2
+                      </h5>
+                    </div>
                     <span
-                      class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 text-xs font-bold text-blue-700"
+                      class="leader-badge hidden inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1.5 text-[10px] font-semibold text-blue-700"
                     >
-                      2
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="13"
+                        height="13"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M2.5 19h19l-1.8-11-5.2 4-2.5-7-2.5 7-5.2-4L2.5 19z"
+                        />
+                        <path d="M3 21h18v1H3z" />
+                      </svg>
+                      Ketua Kelompok
                     </span>
-
-                    <h5 class="text-xs font-bold text-slate-800">Anggota 2</h5>
                   </div>
 
                   <div class="grid gap-4 md:grid-cols-2">
                     <div class="min-w-0">
                       <label
                         class="mb-2 block text-xs font-semibold text-slate-700"
+                        >Nama Lengkap <span class="required">*</span></label
                       >
-                        Nama Lengkap <span class="required">*</span>
-                      </label>
-
                       <input
                         type="text"
                         name="member_name[]"
@@ -734,14 +720,11 @@
                         required
                       />
                     </div>
-
                     <div class="min-w-0">
                       <label
                         class="mb-2 block text-xs font-semibold text-slate-700"
+                        >NIM <span class="required">*</span></label
                       >
-                        NIM <span class="required">*</span>
-                      </label>
-
                       <input
                         type="text"
                         name="member_nim[]"
@@ -753,7 +736,9 @@
                     </div>
                   </div>
 
-                  <div class="mt-5">
+                  <div
+                    class="mt-5 flex flex-wrap items-center justify-between gap-3"
+                  >
                     <label
                       class="flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-600"
                     >
@@ -765,6 +750,107 @@
                       />
                       Tetapkan sebagai ketua kelompok
                     </label>
+                    <button
+                      type="button"
+                      class="remove-member-button hidden rounded-lg border border-red-200 px-3 py-2 text-[11px] font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
+                      disabled
+                    >
+                      Hapus Anggota
+                    </button>
+                  </div>
+                </div>
+
+                <!-- MEMBER 3 -->
+                <div
+                  class="member-card rounded-xl border border-slate-200 p-5"
+                  data-member
+                >
+                  <div
+                    class="mb-5 flex flex-wrap items-center justify-between gap-3"
+                  >
+                    <div class="flex items-center gap-2">
+                      <span
+                        class="member-number flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 text-xs font-bold text-blue-700"
+                        >3</span
+                      >
+                      <h5
+                        class="member-heading text-xs font-bold text-slate-800"
+                      >
+                        Anggota 3
+                      </h5>
+                    </div>
+                    <span
+                      class="leader-badge hidden inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1.5 text-[10px] font-semibold text-blue-700"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="13"
+                        height="13"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M2.5 19h19l-1.8-11-5.2 4-2.5-7-2.5 7-5.2-4L2.5 19z"
+                        />
+                        <path d="M3 21h18v1H3z" />
+                      </svg>
+                      Ketua Kelompok
+                    </span>
+                  </div>
+
+                  <div class="grid gap-4 md:grid-cols-2">
+                    <div class="min-w-0">
+                      <label
+                        class="mb-2 block text-xs font-semibold text-slate-700"
+                        >Nama Lengkap <span class="required">*</span></label
+                      >
+                      <input
+                        type="text"
+                        name="member_name[]"
+                        class="form-input"
+                        placeholder="Masukkan nama lengkap"
+                        maxlength="100"
+                        required
+                      />
+                    </div>
+                    <div class="min-w-0">
+                      <label
+                        class="mb-2 block text-xs font-semibold text-slate-700"
+                        >NIM <span class="required">*</span></label
+                      >
+                      <input
+                        type="text"
+                        name="member_nim[]"
+                        class="form-input"
+                        placeholder="Masukkan NIM"
+                        maxlength="30"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div
+                    class="mt-5 flex flex-wrap items-center justify-between gap-3"
+                  >
+                    <label
+                      class="flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-600"
+                    >
+                      <input
+                        type="radio"
+                        name="group_leader"
+                        value="2"
+                        class="h-4 w-4 accent-blue-600"
+                      />
+                      Tetapkan sebagai ketua kelompok
+                    </label>
+                    <button
+                      type="button"
+                      class="remove-member-button hidden rounded-lg border border-red-200 px-3 py-2 text-[11px] font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
+                      disabled
+                    >
+                      Hapus Anggota
+                    </button>
                   </div>
                 </div>
               </div>
@@ -784,23 +870,20 @@
                   <circle cx="12" cy="12" r="10" />
                   <path d="M12 16v-4M12 8h.01" />
                 </svg>
-                Maksimal 3 anggota dalam satu kelompok.
+                Minimal 3 dan maksimal 4 anggota dalam satu kelompok.
               </p>
             </div>
           </section>
 
           <!-- SECTION 3: ALTERNATIF JUDUL -->
           <section data-aos="fade-up" class="section-card overflow-hidden">
-            <div
-              class="section-header border-b border-slate-100 px-5 py-5 sm:px-6"
-            >
+            <div class="border-b border-slate-100 px-5 py-5 sm:px-6">
               <div class="flex items-center gap-3">
                 <div
                   class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-sm font-bold text-blue-600"
                 >
                   03
                 </div>
-
                 <div class="min-w-0">
                   <h3 class="text-sm font-bold text-slate-900 sm:text-base">
                     Alternatif Judul Tugas Besar
@@ -822,10 +905,8 @@
                 <div class="mb-5 flex items-center gap-3">
                   <span
                     class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-sm font-bold text-white shadow-lg shadow-blue-600/20"
+                    >1</span
                   >
-                    1
-                  </span>
-
                   <div>
                     <h4 class="text-sm font-bold text-slate-900">
                       Alternatif Judul Pertama
@@ -840,9 +921,8 @@
                   <div>
                     <label
                       class="mb-2 block text-xs font-semibold text-slate-700"
+                      >Nama Judul <span class="required">*</span></label
                     >
-                      Nama Judul <span class="required">*</span>
-                    </label>
                     <textarea
                       name="title_name[]"
                       class="form-input"
@@ -851,13 +931,11 @@
                       required
                     ></textarea>
                   </div>
-
                   <div>
                     <label
                       class="mb-2 block text-xs font-semibold text-slate-700"
+                      >Gambaran Singkat <span class="required">*</span></label
                     >
-                      Gambaran Singkat <span class="required">*</span>
-                    </label>
                     <textarea
                       name="title_description[]"
                       class="form-input"
@@ -866,13 +944,12 @@
                       required
                     ></textarea>
                   </div>
-
                   <div>
                     <label
                       class="mb-2 block text-xs font-semibold text-slate-700"
+                      >Teknologi yang Digunakan
+                      <span class="required">*</span></label
                     >
-                      Teknologi yang Digunakan <span class="required">*</span>
-                    </label>
                     <textarea
                       name="title_technologies[]"
                       class="form-input"
@@ -892,10 +969,8 @@
                 <div class="mb-5 flex items-center gap-3">
                   <span
                     class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-sm font-bold text-white shadow-lg shadow-blue-600/20"
+                    >2</span
                   >
-                    2
-                  </span>
-
                   <div>
                     <h4 class="text-sm font-bold text-slate-900">
                       Alternatif Judul Kedua
@@ -910,9 +985,8 @@
                   <div>
                     <label
                       class="mb-2 block text-xs font-semibold text-slate-700"
+                      >Nama Judul <span class="required">*</span></label
                     >
-                      Nama Judul <span class="required">*</span>
-                    </label>
                     <textarea
                       name="title_name[]"
                       class="form-input"
@@ -921,13 +995,11 @@
                       required
                     ></textarea>
                   </div>
-
                   <div>
                     <label
                       class="mb-2 block text-xs font-semibold text-slate-700"
+                      >Gambaran Singkat <span class="required">*</span></label
                     >
-                      Gambaran Singkat <span class="required">*</span>
-                    </label>
                     <textarea
                       name="title_description[]"
                       class="form-input"
@@ -936,13 +1008,12 @@
                       required
                     ></textarea>
                   </div>
-
                   <div>
                     <label
                       class="mb-2 block text-xs font-semibold text-slate-700"
+                      >Teknologi yang Digunakan
+                      <span class="required">*</span></label
                     >
-                      Teknologi yang Digunakan <span class="required">*</span>
-                    </label>
                     <textarea
                       name="title_technologies[]"
                       class="form-input"
@@ -962,10 +1033,8 @@
                 <div class="mb-5 flex items-center gap-3">
                   <span
                     class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-sm font-bold text-white shadow-lg shadow-blue-600/20"
+                    >3</span
                   >
-                    3
-                  </span>
-
                   <div>
                     <h4 class="text-sm font-bold text-slate-900">
                       Alternatif Judul Ketiga
@@ -980,9 +1049,8 @@
                   <div>
                     <label
                       class="mb-2 block text-xs font-semibold text-slate-700"
+                      >Nama Judul <span class="required">*</span></label
                     >
-                      Nama Judul <span class="required">*</span>
-                    </label>
                     <textarea
                       name="title_name[]"
                       class="form-input"
@@ -991,13 +1059,11 @@
                       required
                     ></textarea>
                   </div>
-
                   <div>
                     <label
                       class="mb-2 block text-xs font-semibold text-slate-700"
+                      >Gambaran Singkat <span class="required">*</span></label
                     >
-                      Gambaran Singkat <span class="required">*</span>
-                    </label>
                     <textarea
                       name="title_description[]"
                       class="form-input"
@@ -1006,13 +1072,12 @@
                       required
                     ></textarea>
                   </div>
-
                   <div>
                     <label
                       class="mb-2 block text-xs font-semibold text-slate-700"
+                      >Teknologi yang Digunakan
+                      <span class="required">*</span></label
                     >
-                      Teknologi yang Digunakan <span class="required">*</span>
-                    </label>
                     <textarea
                       name="title_technologies[]"
                       class="form-input"
@@ -1047,7 +1112,6 @@
                   <circle cx="12" cy="12" r="10" />
                 </svg>
               </div>
-
               <h3 class="text-sm font-bold text-slate-900 sm:text-base">
                 Pernyataan Pengajuan
               </h3>
@@ -1068,7 +1132,6 @@
                 class="mt-0.5 h-4 w-4 shrink-0 rounded accent-blue-600"
                 required
               />
-
               <span class="text-xs leading-6 text-slate-600">
                 Saya menyatakan bahwa seluruh data yang diisi benar dan telah
                 mendapatkan persetujuan dari seluruh anggota kelompok.
@@ -1085,9 +1148,8 @@
             <a
               href="/"
               class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-7 py-3.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
+              >Batal</a
             >
-              Batal
-            </a>
 
             <button
               type="submit"
@@ -1107,10 +1169,7 @@
         role="alert"
         aria-live="polite"
       >
-        <p
-          id="notification-message"
-          class="text-xs font-medium leading-6 text-slate-700"
-        ></p>
+        <p id="notification-message" class="text-xs font-medium leading-6"></p>
       </div>
     </main>
 
@@ -1125,10 +1184,8 @@
           >
             S
           </div>
-
           <div>
             <p class="text-sm font-bold text-slate-900">SIPJUT</p>
-
             <p class="text-xs text-slate-500">
               Sistem Informasi Penyetoran Judul Tugas Besar
             </p>
@@ -1145,14 +1202,13 @@
     <!-- LIBRARY -->
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 
-    <!-- MOBILE MENU SCRIPT -->
+    <!-- MOBILE MENU -->
     <script>
       const mobileMenuButton = document.getElementById("mobile-menu-button");
       const mobileMenu = document.getElementById("mobile-menu");
 
       mobileMenuButton.addEventListener("click", () => {
         const isHidden = mobileMenu.classList.toggle("hidden");
-
         mobileMenuButton.setAttribute("aria-expanded", String(!isHidden));
       });
 
@@ -1162,9 +1218,7 @@
           mobileMenuButton.setAttribute("aria-expanded", "false");
         });
       });
-    </script>
 
-    <script>
       document.getElementById("current-year").textContent =
         new Date().getFullYear();
 

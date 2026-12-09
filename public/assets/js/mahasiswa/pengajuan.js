@@ -1,4 +1,4 @@
-import { db } from "../config/firebase.js";
+import { auth, db } from "../config/firebase.js";
 
 import {
   collection,
@@ -10,403 +10,353 @@ import {
   serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-// ==========================================
-// INISIALISASI AOS
-// ==========================================
-
-if (window.AOS) {
-  window.AOS.init({
-    duration: 700,
-    once: true,
-    offset: 40,
-    easing: "ease-in-out",
-  });
-} else {
-  document.querySelectorAll("[data-aos]").forEach((element) => {
-    element.removeAttribute("data-aos");
-    element.removeAttribute("data-aos-delay");
-    element.removeAttribute("data-aos-duration");
-  });
-}
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 // ==========================================
-// DOM ELEMENT
+// KONFIGURASI
 // ==========================================
+
+const MIN_MEMBERS = 3;
+const MAX_MEMBERS = 4;
+const TOTAL_TITLES = 3;
+
+const form = document.getElementById("submission-form");
+const membersContainer = document.getElementById("members-container");
+const addMemberButton = document.getElementById("add-member-button");
+const submitButton = document.getElementById("submit-button");
 
 const courseSelect = document.getElementById("course-id");
 const classSelect = document.getElementById("class-id");
 const periodSelect = document.getElementById("period-id");
 
-const membersContainer = document.getElementById("members-container");
-const addMemberButton = document.getElementById("add-member-button");
-
-const submissionForm = document.getElementById("submission-form");
-const submitButton = document.getElementById("submit-button");
-
 const notification = document.getElementById("notification");
 const notificationMessage = document.getElementById("notification-message");
-
-// ==========================================
-// STATE
-// ==========================================
 
 let coursesData = [];
 let classesData = [];
 let periodsData = [];
 
+let notificationTimeout;
+
 // ==========================================
-// NOTIFICATION
+// NOTIFIKASI
 // ==========================================
 
-function showNotification(message, type = "success") {
-  if (!notification || !notificationMessage) return;
+function showNotification(message, type = "error", duration = 5000) {
+  clearTimeout(notificationTimeout);
+
+  notification.classList.remove(
+    "hidden",
+    "border-red-200",
+    "bg-red-50",
+    "border-green-200",
+    "bg-green-50",
+  );
+
+  notificationMessage.classList.remove("text-red-700", "text-green-700");
+
+  if (type === "success") {
+    notification.classList.add("border-green-200", "bg-green-50");
+    notificationMessage.classList.add("text-green-700");
+  } else {
+    notification.classList.add("border-red-200", "bg-red-50");
+    notificationMessage.classList.add("text-red-700");
+  }
 
   notificationMessage.textContent = message;
-  notification.classList.remove("hidden");
-  notification.classList.remove("bg-red-600", "bg-green-600");
 
-  notification.classList.add(type === "error" ? "bg-red-600" : "bg-green-600");
-
-  setTimeout(() => {
-    notification.classList.add("hidden");
-  }, 4000);
-}
-
-// ==========================================
-// DROPDOWN HELPER
-// ==========================================
-
-function setSelectMessage(select, message) {
-  if (!select) return;
-
-  select.innerHTML = "";
-
-  const option = document.createElement("option");
-  option.value = "";
-  option.textContent = message;
-
-  select.appendChild(option);
-}
-
-function addOption(select, value, text) {
-  const option = document.createElement("option");
-
-  option.value = value;
-  option.textContent = text;
-
-  select.appendChild(option);
-}
-
-// ==========================================
-// LOAD MATA KULIAH
-// ==========================================
-
-async function loadCourses() {
-  setSelectMessage(courseSelect, "Memuat mata kuliah...");
-
-  try {
-    const q = query(collection(db, "courses"), where("status", "==", "active"));
-
-    const snapshot = await getDocs(q);
-
-    coursesData = snapshot.docs.map((item) => ({
-      id: item.id,
-      ...item.data(),
-    }));
-
-    coursesData.sort((a, b) =>
-      (a.course_code || "").localeCompare(b.course_code || ""),
-    );
-
-    setSelectMessage(courseSelect, "Pilih Mata Kuliah");
-
-    coursesData.forEach((course) => {
-      addOption(
-        courseSelect,
-        course.id,
-        `${course.course_code} - ${course.course_name}`,
-      );
-    });
-
-    if (coursesData.length === 0) {
-      setSelectMessage(courseSelect, "Belum ada mata kuliah aktif");
-    }
-  } catch (error) {
-    console.error("Gagal memuat mata kuliah:", error);
-    setSelectMessage(courseSelect, "Gagal memuat mata kuliah");
-    showNotification("Gagal mengambil data mata kuliah.", "error");
+  if (duration > 0) {
+    notificationTimeout = setTimeout(() => {
+      notification.classList.add("hidden");
+    }, duration);
   }
 }
 
 // ==========================================
-// LOAD KELAS
+// TEMPLATE ANGGOTA BARU
 // ==========================================
 
-async function loadClasses(courseId) {
-  setSelectMessage(classSelect, "Memuat kelas...");
+function createMemberTemplate() {
+  return `
+    <div class="member-card rounded-xl border border-slate-200 p-5" data-member>
 
-  if (!courseId) {
-    setSelectMessage(classSelect, "Pilih mata kuliah terlebih dahulu");
-    return;
-  }
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
 
-  try {
-    const q = query(
-      collection(db, "classes"),
-      where("course_id", "==", courseId),
-      where("active", "==", true),
-    );
+        <div class="flex items-center gap-2">
+          <span class="member-number flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 text-xs font-bold text-blue-700"></span>
 
-    const snapshot = await getDocs(q);
+          <h5 class="member-heading text-xs font-bold text-slate-800"></h5>
+        </div>
 
-    classesData = snapshot.docs.map((item) => ({
-      id: item.id,
-      ...item.data(),
-    }));
+        <span
+          class="leader-badge hidden inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1.5 text-[10px] font-semibold text-blue-700"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M2.5 19h19l-1.8-11-5.2 4-2.5-7-2.5 7-5.2-4L2.5 19z"
+            />
+            <path d="M3 21h18v1H3z" />
+          </svg>
+          Ketua Kelompok
+        </span>
 
-    classesData.sort((a, b) =>
-      (a.class_name || "").localeCompare(b.class_name || ""),
-    );
+      </div>
 
-    setSelectMessage(classSelect, "Pilih Kelas");
+      <div class="grid gap-4 md:grid-cols-2">
 
-    classesData.forEach((item) => {
-      addOption(classSelect, item.id, item.class_name);
-    });
+        <div class="min-w-0">
+          <label class="mb-2 block text-xs font-semibold text-slate-700">
+            Nama Lengkap <span class="required">*</span>
+          </label>
 
-    if (classesData.length === 0) {
-      setSelectMessage(
-        classSelect,
-        "Tidak ada kelas aktif untuk mata kuliah ini",
-      );
-    }
-  } catch (error) {
-    console.error("Gagal memuat kelas:", error);
-    setSelectMessage(classSelect, "Gagal memuat kelas");
-    showNotification("Gagal mengambil data kelas.", "error");
-  }
+          <input
+            type="text"
+            name="member_name[]"
+            class="form-input"
+            placeholder="Masukkan nama lengkap"
+            maxlength="100"
+            required
+          />
+        </div>
+
+        <div class="min-w-0">
+          <label class="mb-2 block text-xs font-semibold text-slate-700">
+            NIM <span class="required">*</span>
+          </label>
+
+          <input
+            type="text"
+            name="member_nim[]"
+            class="form-input"
+            placeholder="Masukkan NIM"
+            maxlength="30"
+            required
+          />
+        </div>
+
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+
+        <label class="flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-600">
+
+          <input
+            type="radio"
+            name="group_leader"
+            class="h-4 w-4 accent-blue-600"
+          />
+
+          Tetapkan sebagai ketua kelompok
+
+        </label>
+
+        <button
+          type="button"
+          class="remove-member-button rounded-lg border border-red-200 px-3 py-2 text-[11px] font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          Hapus Anggota
+        </button>
+
+      </div>
+
+    </div>
+  `;
 }
 
 // ==========================================
-// LOAD PERIODE
+// UPDATE NOMOR, BADGE KETUA, DAN TOMBOL HAPUS
 // ==========================================
-
-async function loadPeriods() {
-  setSelectMessage(periodSelect, "Memuat periode...");
-
-  try {
-    const q = query(collection(db, "periods"), where("active", "==", true));
-
-    const snapshot = await getDocs(q);
-
-    periodsData = snapshot.docs.map((item) => ({
-      id: item.id,
-      ...item.data(),
-    }));
-
-    periodsData.sort((a, b) =>
-      (a.start_date || "").localeCompare(b.start_date || ""),
-    );
-
-    setSelectMessage(periodSelect, "Pilih Periode Pengajuan");
-
-    periodsData.forEach((period) => {
-      addOption(
-        periodSelect,
-        period.id,
-        `${period.period_name} (${period.start_date} - ${period.end_date})`,
-      );
-    });
-
-    if (periodsData.length === 0) {
-      setSelectMessage(periodSelect, "Belum ada periode pengajuan aktif");
-    }
-  } catch (error) {
-    console.error("Gagal memuat periode:", error);
-    setSelectMessage(periodSelect, "Gagal memuat periode");
-    showNotification("Gagal mengambil data periode.", "error");
-  }
-}
-
-// ==========================================
-// EVENT MATA KULIAH
-// ==========================================
-
-courseSelect?.addEventListener("change", async () => {
-  await loadClasses(courseSelect.value);
-});
-
-// ==========================================
-// MEMBER MANAGEMENT
-// ==========================================
-
-function getMemberCards() {
-  return membersContainer
-    ? [...membersContainer.querySelectorAll("[data-member]")]
-    : [];
-}
 
 function updateMemberNumbers() {
-  const cards = getMemberCards();
+  const memberCards = [...membersContainer.querySelectorAll("[data-member]")];
 
-  cards.forEach((card, index) => {
+  const totalMembers = memberCards.length;
+
+  memberCards.forEach((card, index) => {
     const number = index + 1;
 
     const numberElement = card.querySelector(".member-number");
     const headingElement = card.querySelector(".member-heading");
+    const leaderBadge = card.querySelector(".leader-badge");
 
-    if (numberElement) numberElement.textContent = number;
-
-    if (headingElement) {
-      headingElement.textContent = `Anggota ${number}`;
-    }
-
-    const leaderRadio = card.querySelector('input[name="group_leader"]');
-
-    if (leaderRadio) leaderRadio.value = index;
+    const radio = card.querySelector('input[name="group_leader"]');
 
     const removeButton = card.querySelector(".remove-member-button");
 
-    if (removeButton) {
-      removeButton.disabled = cards.length <= 2;
-    }
+    // Perbarui nomor anggota
+    numberElement.textContent = number;
+
+    // Perbarui judul anggota
+    headingElement.textContent = `Anggota ${number}`;
+
+    // Perbarui nilai radio sesuai urutan anggota
+    radio.value = index;
+
+    // Badge hanya tampil pada anggota yang dipilih
+    leaderBadge.classList.toggle("hidden", !radio.checked);
+
+    // Tombol hapus hanya muncul jika anggota lebih dari 3
+    const canRemove = totalMembers > MIN_MEMBERS;
+
+    removeButton.classList.toggle("hidden", !canRemove);
+
+    // Tombol hapus dinonaktifkan jika jumlah anggota 3
+    removeButton.disabled = !canRemove;
   });
 
-  if (addMemberButton) {
-    addMemberButton.disabled = cards.length >= 3;
-  }
+  // Tombol tambah dinonaktifkan ketika mencapai 4 anggota
+  const isMaximum = totalMembers >= MAX_MEMBERS;
+
+  addMemberButton.disabled = isMaximum;
+
+  addMemberButton.classList.toggle("opacity-50", isMaximum);
+  addMemberButton.classList.toggle("cursor-not-allowed", isMaximum);
 }
 
-function addMember() {
-  const cards = getMemberCards();
+// ==========================================
+// MENGAMBIL KETUA KELOMPOK
+// ==========================================
 
-  if (cards.length >= 3) {
-    showNotification("Maksimal anggota kelompok adalah 3 orang.", "error");
-    return;
-  }
-
-  const index = cards.length;
-  const card = document.createElement("div");
-
-  card.className =
-    "member-card rounded-xl border border-slate-200 bg-white p-5";
-
-  card.dataset.member = String(index + 1);
-
-  card.innerHTML = `
-    <div class="mb-4 flex items-center justify-between">
-      <h3 class="member-heading font-semibold text-slate-800">
-        Anggota ${index + 1}
-      </h3>
-
-      <button
-        type="button"
-        class="remove-member-button rounded-lg px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50"
-      >
-        Hapus
-      </button>
-    </div>
-
-    <div class="grid gap-4 sm:grid-cols-2">
-      <div>
-        <label class="mb-2 block text-sm font-medium text-slate-700">
-          Nama Lengkap
-        </label>
-
-        <input
-          type="text"
-          name="member_name[]"
-          required
-          maxlength="100"
-          placeholder="Masukkan nama lengkap"
-          class="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-        >
-      </div>
-
-      <div>
-        <label class="mb-2 block text-sm font-medium text-slate-700">
-          NIM
-        </label>
-
-        <input
-          type="text"
-          name="member_nim[]"
-          required
-          maxlength="30"
-          placeholder="Masukkan NIM"
-          class="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-        >
-      </div>
-    </div>
-
-    <label class="mt-4 flex cursor-pointer items-center gap-2 text-sm text-slate-600">
-      <input
-        type="radio"
-        name="group_leader"
-        value="${index}"
-        class="h-4 w-4"
-      >
-      Jadikan ketua kelompok
-    </label>
-  `;
-
-  membersContainer.appendChild(card);
-  updateMemberNumbers();
-}
-
-addMemberButton?.addEventListener("click", addMember);
-
-membersContainer?.addEventListener("click", (event) => {
-  const removeButton = event.target.closest(".remove-member-button");
-
-  if (!removeButton) return;
-
-  const cards = getMemberCards();
-
-  if (cards.length <= 2) {
-    showNotification("Kelompok harus memiliki minimal 2 anggota.", "error");
-    return;
-  }
-
-  const card = removeButton.closest("[data-member]");
-
-  const wasLeader = Boolean(
-    card.querySelector('input[name="group_leader"]:checked'),
+function getSelectedLeaderIndex() {
+  const selectedRadio = membersContainer.querySelector(
+    'input[name="group_leader"]:checked',
   );
 
-  card.remove();
-  updateMemberNumbers();
+  if (!selectedRadio) {
+    return -1;
+  }
 
-  if (wasLeader) {
-    const firstLeader = membersContainer.querySelector(
-      'input[name="group_leader"]',
-    );
+  return Number(selectedRadio.value);
+}
 
-    if (firstLeader) firstLeader.checked = true;
+// ==========================================
+// EVENT RADIO KETUA
+// ==========================================
+
+membersContainer.addEventListener("change", (event) => {
+  if (event.target.matches('input[name="group_leader"]')) {
+    updateMemberNumbers();
   }
 });
 
 // ==========================================
-// VALIDASI NIM
+// TAMBAH ANGGOTA
 // ==========================================
 
-function validateMemberNIM() {
-  const nimInputs = [
-    ...document.querySelectorAll('input[name="member_nim[]"]'),
-  ];
+addMemberButton.addEventListener("click", () => {
+  const totalMembers =
+    membersContainer.querySelectorAll("[data-member]").length;
 
-  const nimValues = nimInputs.map((input) => input.value.trim().toLowerCase());
+  if (totalMembers >= MAX_MEMBERS) {
+    showNotification("Maksimal anggota kelompok adalah 4 orang.");
+    return;
+  }
 
-  if (nimValues.some((value) => !value)) {
-    showNotification("Semua NIM anggota wajib diisi.", "error");
+  membersContainer.insertAdjacentHTML("beforeend", createMemberTemplate());
+
+  // Perbarui tampilan tombol setelah anggota ditambahkan
+  updateMemberNumbers();
+
+  const newMember = membersContainer.querySelector("[data-member]:last-child");
+
+  newMember.scrollIntoView({
+    behavior: "smooth",
+    block: "center",
+  });
+});
+
+// ==========================================
+// HAPUS ANGGOTA
+// ==========================================
+
+membersContainer.addEventListener("click", (event) => {
+  const removeButton = event.target.closest(".remove-member-button");
+
+  if (!removeButton) return;
+
+  const memberCards = membersContainer.querySelectorAll("[data-member]");
+
+  if (memberCards.length <= MIN_MEMBERS) {
+    showNotification("Minimal anggota kelompok adalah 3 orang.");
+    return;
+  }
+
+  const memberCard = removeButton.closest("[data-member]");
+
+  const removedRadio = memberCard.querySelector('input[name="group_leader"]');
+
+  const wasLeader = removedRadio.checked;
+
+  memberCard.remove();
+
+  // Jika ketua dihapus, pilih anggota pertama
+  if (wasLeader) {
+    const firstRadio = membersContainer.querySelector(
+      'input[name="group_leader"]',
+    );
+
+    if (firstRadio) {
+      firstRadio.checked = true;
+    }
+  }
+
+  // Perbarui nomor, ketua, dan visibilitas tombol hapus
+  updateMemberNumbers();
+});
+
+// ==========================================
+// VALIDASI ANGGOTA
+// ==========================================
+
+function validateMembers() {
+  const memberCards = [...membersContainer.querySelectorAll("[data-member]")];
+
+  if (memberCards.length < MIN_MEMBERS || memberCards.length > MAX_MEMBERS) {
+    showNotification(
+      "Jumlah anggota kelompok harus terdiri dari 3 sampai 4 orang.",
+    );
+
     return false;
   }
 
-  if (new Set(nimValues).size !== nimValues.length) {
-    showNotification(
-      "Terdapat NIM anggota yang sama. Periksa kembali data kelompok.",
-      "error",
-    );
+  const nims = [];
+
+  for (const card of memberCards) {
+    const nameInput = card.querySelector('input[name="member_name[]"]');
+
+    const nimInput = card.querySelector('input[name="member_nim[]"]');
+
+    if (!nameInput.value.trim()) {
+      showNotification("Nama seluruh anggota wajib diisi.");
+      nameInput.focus();
+      return false;
+    }
+
+    if (!nimInput.value.trim()) {
+      showNotification("NIM seluruh anggota wajib diisi.");
+      nimInput.focus();
+      return false;
+    }
+
+    nims.push(nimInput.value.trim().toLowerCase());
+  }
+
+  // Validasi NIM duplikat
+  if (new Set(nims).size !== nims.length) {
+    showNotification("NIM anggota kelompok tidak boleh sama.");
+    return false;
+  }
+
+  // Validasi ketua kelompok
+  if (getSelectedLeaderIndex() === -1) {
+    showNotification("Pilih salah satu anggota sebagai ketua kelompok.");
     return false;
   }
 
@@ -414,56 +364,77 @@ function validateMemberNIM() {
 }
 
 // ==========================================
-// VALIDASI JUDUL
+// MENGAMBIL DATA ANGGOTA
+// ==========================================
+
+function collectMembers() {
+  const leaderIndex = getSelectedLeaderIndex();
+
+  return [...membersContainer.querySelectorAll("[data-member]")].map(
+    (card, index) => ({
+      name: card.querySelector('input[name="member_name[]"]').value.trim(),
+
+      nim: card.querySelector('input[name="member_nim[]"]').value.trim(),
+
+      is_leader: index === leaderIndex,
+    }),
+  );
+}
+
+// ==========================================
+// VALIDASI ALTERNATIF JUDUL
 // ==========================================
 
 function validateTitles() {
-  const titleInputs = [
-    ...document.querySelectorAll('textarea[name="title_name[]"]'),
+  const titleNames = [
+    ...form.querySelectorAll('textarea[name="title_name[]"]'),
   ];
 
-  const descriptionInputs = [
-    ...document.querySelectorAll('textarea[name="title_description[]"]'),
+  const titleDescriptions = [
+    ...form.querySelectorAll('textarea[name="title_description[]"]'),
   ];
 
-  const technologyInputs = [
-    ...document.querySelectorAll('textarea[name="title_technologies[]"]'),
+  const titleTechnologies = [
+    ...form.querySelectorAll('textarea[name="title_technologies[]"]'),
   ];
 
   if (
-    titleInputs.length !== 3 ||
-    descriptionInputs.length !== 3 ||
-    technologyInputs.length !== 3
+    titleNames.length !== TOTAL_TITLES ||
+    titleDescriptions.length !== TOTAL_TITLES ||
+    titleTechnologies.length !== TOTAL_TITLES
   ) {
-    showNotification(
-      "Setiap pengajuan harus memiliki 3 alternatif judul lengkap.",
-      "error",
-    );
+    showNotification("Pengajuan harus memiliki tepat 3 alternatif judul.");
     return false;
   }
 
-  const titles = titleInputs.map((input) => input.value.trim().toLowerCase());
+  const normalizedTitles = [];
 
-  if (titles.some((title) => !title)) {
-    showNotification("Semua nama alternatif judul wajib diisi.", "error");
-    return false;
+  for (let i = 0; i < TOTAL_TITLES; i++) {
+    const name = titleNames[i].value.trim();
+
+    const description = titleDescriptions[i].value.trim();
+
+    const technologies = titleTechnologies[i].value.trim();
+
+    if (!name || !description || !technologies) {
+      showNotification(`Lengkapi seluruh informasi alternatif judul ${i + 1}.`);
+
+      const target = !name
+        ? titleNames[i]
+        : !description
+          ? titleDescriptions[i]
+          : titleTechnologies[i];
+
+      target.focus();
+
+      return false;
+    }
+
+    normalizedTitles.push(name.toLowerCase());
   }
 
-  if (descriptionInputs.some((input) => !input.value.trim())) {
-    showNotification("Gambaran singkat setiap judul wajib diisi.", "error");
-    return false;
-  }
-
-  if (technologyInputs.some((input) => !input.value.trim())) {
-    showNotification("Teknologi setiap alternatif judul wajib diisi.", "error");
-    return false;
-  }
-
-  if (new Set(titles).size !== titles.length) {
-    showNotification(
-      "Terdapat judul yang sama. Gunakan tiga judul berbeda.",
-      "error",
-    );
+  if (new Set(normalizedTitles).size !== TOTAL_TITLES) {
+    showNotification("Ketiga alternatif judul harus berbeda.");
     return false;
   }
 
@@ -471,95 +442,47 @@ function validateTitles() {
 }
 
 // ==========================================
-// KUMPULKAN DATA FORM
+// MENGAMBIL DATA JUDUL
 // ==========================================
 
-function collectSubmissionData() {
-  const formData = new FormData(submissionForm);
+function collectTitles() {
+  const titleNames = [
+    ...form.querySelectorAll('textarea[name="title_name[]"]'),
+  ];
 
-  const memberNames = formData.getAll("member_name[]");
-  const memberNims = formData.getAll("member_nim[]");
+  const titleDescriptions = [
+    ...form.querySelectorAll('textarea[name="title_description[]"]'),
+  ];
 
-  const leaderRadio = submissionForm.querySelector(
-    'input[name="group_leader"]:checked',
-  );
+  const titleTechnologies = [
+    ...form.querySelectorAll('textarea[name="title_technologies[]"]'),
+  ];
 
-  const leaderIndex = leaderRadio ? Number(leaderRadio.value) : -1;
+  return titleNames.map((input, index) => ({
+    title_name: input.value.trim(),
 
-  const members = memberNames.map((name, index) => ({
-    name: name.trim(),
-    nim: memberNims[index].trim(),
-    is_leader: index === leaderIndex,
-  }));
+    description: titleDescriptions[index].value.trim(),
 
-  const titleNames = formData.getAll("title_name[]");
-  const descriptions = formData.getAll("title_description[]");
-  const technologies = formData.getAll("title_technologies[]");
-
-  const titles = titleNames.map((name, index) => ({
-    title_name: name.trim(),
-    description: descriptions[index]?.trim() || "",
-
-    // Field lama dipertahankan kosong untuk kompatibilitas data/admin.
     background: "",
+
     objectives: "",
 
-    technologies: technologies[index]?.trim() || "",
+    technologies: titleTechnologies[index].value.trim(),
+
     priority: index + 1,
+
     verification_status: "pending",
+
     admin_notes: "",
+
     revision_count: 0,
+
     is_final: false,
   }));
-
-  const course = coursesData.find((item) => item.id === courseSelect.value);
-
-  const selectedClass = classesData.find(
-    (item) => item.id === classSelect.value,
-  );
-
-  const period = periodsData.find((item) => item.id === periodSelect.value);
-
-  return {
-    course_id: course.id,
-    class_id: selectedClass.id,
-    period_id: period.id,
-
-    course_snapshot: {
-      course_code: course.course_code || "",
-      course_name: course.course_name || "",
-      sks: course.sks || 0,
-      semester: course.semester || 0,
-    },
-
-    class_snapshot: {
-      class_name: selectedClass.class_name || "",
-      academic_year: selectedClass.academic_year || "",
-    },
-
-    period_snapshot: {
-      period_name: period.period_name || "",
-      start_date: period.start_date || "",
-      end_date: period.end_date || "",
-    },
-
-    group_name: formData.get("group_name")?.trim() || "",
-
-    members,
-    titles,
-
-    submission_status: "pending",
-    total_titles: 3,
-    attempt_number: 1,
-    previous_submission_id: null,
-
-    submitted_at: serverTimestamp(),
-    updated_at: serverTimestamp(),
-  };
 }
 
 // ==========================================
-// GENERATE KODE AKSES ACAK
+// GENERATE KODE AKSES
 // ==========================================
 
 function generateAccessCode() {
@@ -580,200 +503,368 @@ function generateAccessCode() {
 }
 
 // ==========================================
-// TAMPILKAN KODE AKSES
+// MEMUAT MATA KULIAH
 // ==========================================
 
-function showAccessCode(accessCode) {
-  let resultPanel = document.getElementById("submission-result");
+async function loadCourses() {
+  try {
+    courseSelect.innerHTML = `
+      <option value="">Memuat mata kuliah...</option>
+    `;
 
-  if (!resultPanel) {
-    resultPanel = document.createElement("section");
-    resultPanel.id = "submission-result";
-    resultPanel.className =
-      "mt-8 rounded-2xl border border-green-200 bg-green-50 p-6";
+    const q = query(collection(db, "courses"), where("status", "==", "active"));
 
-    submissionForm.insertAdjacentElement("afterend", resultPanel);
+    const snapshot = await getDocs(q);
+
+    coursesData = snapshot.docs.map((document) => ({
+      id: document.id,
+      ...document.data(),
+    }));
+
+    courseSelect.innerHTML = `
+      <option value="">Pilih mata kuliah</option>
+    `;
+
+    coursesData.forEach((course) => {
+      const option = document.createElement("option");
+
+      option.value = course.id;
+
+      option.textContent = course.name || course.course_name || "Mata Kuliah";
+
+      courseSelect.appendChild(option);
+    });
+
+    if (coursesData.length === 0) {
+      courseSelect.innerHTML = `
+        <option value="">Belum ada mata kuliah aktif</option>
+      `;
+    }
+  } catch (error) {
+    console.error("Gagal memuat mata kuliah:", error);
+
+    courseSelect.innerHTML = `
+      <option value="">Gagal memuat mata kuliah</option>
+    `;
+
+    showNotification("Gagal memuat data mata kuliah.");
+  }
+}
+
+// ==========================================
+// MEMUAT KELAS BERDASARKAN MATA KULIAH
+// ==========================================
+
+async function loadClasses(courseId) {
+  try {
+    classSelect.innerHTML = `
+      <option value="">Memuat kelas...</option>
+    `;
+
+    classSelect.disabled = true;
+
+    if (!courseId) {
+      classSelect.innerHTML = `
+        <option value="">Pilih kelas</option>
+      `;
+
+      classesData = [];
+      classSelect.disabled = false;
+      return;
+    }
+
+    const q = query(
+      collection(db, "classes"),
+      where("course_id", "==", courseId),
+      where("active", "==", true),
+    );
+
+    const snapshot = await getDocs(q);
+
+    classesData = snapshot.docs.map((document) => ({
+      id: document.id,
+      ...document.data(),
+    }));
+
+    classSelect.innerHTML = `
+      <option value="">Pilih kelas</option>
+    `;
+
+    classesData.forEach((item) => {
+      const option = document.createElement("option");
+
+      option.value = item.id;
+
+      option.textContent = item.name || item.class_name || "Kelas";
+
+      classSelect.appendChild(option);
+    });
+
+    if (classesData.length === 0) {
+      classSelect.innerHTML = `
+        <option value="">Belum ada kelas aktif</option>
+      `;
+    }
+
+    classSelect.disabled = false;
+  } catch (error) {
+    console.error("Gagal memuat kelas:", error);
+
+    classSelect.innerHTML = `
+      <option value="">Gagal memuat kelas</option>
+    `;
+
+    classSelect.disabled = false;
+
+    showNotification("Gagal memuat data kelas.");
+  }
+}
+
+// ==========================================
+// MEMUAT PERIODE PENGAJUAN
+// ==========================================
+
+async function loadPeriods() {
+  try {
+    periodSelect.innerHTML = `
+      <option value="">Memuat periode...</option>
+    `;
+
+    const q = query(collection(db, "periods"), where("active", "==", true));
+
+    const snapshot = await getDocs(q);
+
+    periodsData = snapshot.docs.map((document) => ({
+      id: document.id,
+      ...document.data(),
+    }));
+
+    periodSelect.innerHTML = `
+      <option value="">Pilih periode pengajuan</option>
+    `;
+
+    periodsData.forEach((period) => {
+      const option = document.createElement("option");
+
+      option.value = period.id;
+
+      option.textContent =
+        period.name || period.period_name || "Periode Pengajuan";
+
+      periodSelect.appendChild(option);
+    });
+
+    if (periodsData.length === 0) {
+      periodSelect.innerHTML = `
+        <option value="">Belum ada periode aktif</option>
+      `;
+    }
+  } catch (error) {
+    console.error("Gagal memuat periode:", error);
+
+    periodSelect.innerHTML = `
+      <option value="">Gagal memuat periode</option>
+    `;
+
+    showNotification("Gagal memuat periode pengajuan.");
+  }
+}
+
+// ==========================================
+// MENGAMBIL SNAPSHOT DATA AKADEMIK
+// ==========================================
+
+function getSelectedData(data, selectedId) {
+  return data.find((item) => item.id === selectedId) || null;
+}
+
+// ==========================================
+// MEMBUAT DATA PENGAJUAN
+// ==========================================
+
+function collectSubmissionData(accessCode) {
+  const courseId = courseSelect.value;
+  const classId = classSelect.value;
+  const periodId = periodSelect.value;
+
+  const selectedCourse = getSelectedData(coursesData, courseId);
+
+  const selectedClass = getSelectedData(classesData, classId);
+
+  const selectedPeriod = getSelectedData(periodsData, periodId);
+
+  if (!selectedCourse || !selectedClass || !selectedPeriod) {
+    throw new Error(
+      "Data mata kuliah, kelas, atau periode tidak ditemukan. Silakan muat ulang halaman.",
+    );
   }
 
-  resultPanel.innerHTML = `
-    <div class="mb-4">
-      <h3 class="text-lg font-bold text-green-800">
-        Pengajuan Berhasil Disimpan
-      </h3>
+  return {
+    course_id: courseId,
 
-      <p class="mt-2 text-sm leading-6 text-green-700">
-        Simpan kode akses berikut. Kode ini diperlukan untuk
-        memeriksa status pengajuan kelompok.
-      </p>
-    </div>
+    class_id: classId,
 
-    <div class="rounded-xl border border-green-200 bg-white p-4">
-      <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
-        Kode Akses Kelompok
-      </p>
+    period_id: periodId,
 
-      <p
-        id="generated-access-code"
-        class="break-all font-mono text-sm font-bold text-slate-900"
-      ></p>
+    course_snapshot: {
+      name: selectedCourse.name || selectedCourse.course_name || "",
+      code: selectedCourse.code || "",
+      credits: selectedCourse.credits || selectedCourse.sks || null,
+      semester: selectedCourse.semester || null,
+    },
 
-      <button
-        type="button"
-        id="copy-access-code"
-        class="mt-4 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
-      >
-        Salin Kode Akses
-      </button>
-    </div>
+    class_snapshot: {
+      name: selectedClass.name || selectedClass.class_name || "",
+    },
 
-    <p class="mt-4 text-xs leading-5 text-green-800">
-      Penting: jangan membagikan kode ini kepada orang lain.
-      Jika kode hilang, sistem tidak dapat memastikan identitas
-      kelompok tanpa proses verifikasi tambahan.
-    </p>
-  `;
+    period_snapshot: {
+      name: selectedPeriod.name || selectedPeriod.period_name || "",
+    },
 
-  const codeElement = document.getElementById("generated-access-code");
-  const copyButton = document.getElementById("copy-access-code");
+    group_name: document.getElementById("group-name").value.trim(),
 
-  codeElement.textContent = accessCode;
+    members: collectMembers(),
 
-  copyButton.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(accessCode);
-      copyButton.textContent = "Kode Berhasil Disalin";
-    } catch (error) {
-      console.error("Gagal menyalin kode:", error);
+    titles: collectTitles(),
 
-      showNotification(
-        "Gagal menyalin otomatis. Silakan salin kode secara manual.",
-        "error",
-      );
-    }
-  });
+    submission_status: "pending",
 
-  resultPanel.scrollIntoView({
-    behavior: "smooth",
-    block: "center",
-  });
+    total_titles: TOTAL_TITLES,
+
+    attempt_number: 1,
+
+    previous_submission_id: null,
+
+    submitted_at: serverTimestamp(),
+
+    updated_at: serverTimestamp(),
+  };
 }
 
 // ==========================================
-// SIMPAN PENGAJUAN KE FIRESTORE
+// VALIDASI SELURUH FORM
 // ==========================================
 
-async function saveSubmission() {
-  const data = collectSubmissionData();
+function validateForm() {
+  if (!validateMembers()) {
+    return false;
+  }
 
-  const accessCode = generateAccessCode();
+  if (!validateTitles()) {
+    return false;
+  }
 
-  const submissionRef = doc(db, "submissions", accessCode);
+  if (!form.checkValidity()) {
+    form.reportValidity();
 
-  await setDoc(submissionRef, data);
+    showNotification("Masih terdapat data yang belum lengkap.");
 
-  return accessCode;
+    return false;
+  }
+
+  return true;
 }
 
 // ==========================================
-// SUBMIT FORM
+// SUBMIT PENGAJUAN
 // ==========================================
 
-submissionForm?.addEventListener("submit", async (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  if (!submissionForm.reportValidity()) return;
-
-  const memberCards = getMemberCards();
-
-  if (memberCards.length < 2 || memberCards.length > 3) {
-    showNotification(
-      "Jumlah anggota kelompok harus 2 sampai 3 orang.",
-      "error",
-    );
+  if (submitButton.disabled) {
     return;
   }
 
-  if (!courseSelect.value || !classSelect.value || !periodSelect.value) {
-    showNotification("Mata kuliah, kelas, dan periode wajib dipilih.", "error");
+  if (!validateForm()) {
     return;
   }
-
-  if (!validateMemberNIM()) return;
-  if (!validateTitles()) return;
-
-  const leaderRadio = submissionForm.querySelector(
-    'input[name="group_leader"]:checked',
-  );
-
-  if (!leaderRadio) {
-    showNotification("Silakan tentukan ketua kelompok.", "error");
-    return;
-  }
-
-  if (!crypto?.getRandomValues) {
-    showNotification(
-      "Browser tidak mendukung pembuatan kode akses aman.",
-      "error",
-    );
-    return;
-  }
-
-  const originalButtonText = submitButton?.textContent;
 
   try {
-    if (submitButton) {
-      submitButton.disabled = true;
-      submitButton.textContent = "Menyimpan Pengajuan...";
-      submitButton.classList.add("opacity-60", "cursor-not-allowed");
-    }
+    submitButton.disabled = true;
 
-    const accessCode = await saveSubmission();
+    submitButton.textContent = "Mengirim Pengajuan...";
 
-    console.log("Pengajuan berhasil disimpan.");
+    const accessCode = generateAccessCode();
 
-    showNotification("Pengajuan berhasil disimpan ke Firebase.", "success");
+    const submissionData = collectSubmissionData(accessCode);
 
-    // Tampilkan informasi keberhasilan dan kode akses.
-    showAccessCode(accessCode);
+    // Simpan dokumen menggunakan kode akses sebagai ID dokumen
+    await setDoc(doc(db, "submissions", accessCode), submissionData);
 
-    // Sembunyikan seluruh form pengajuan.
-    submissionForm.classList.add("hidden");
+    // Sembunyikan form setelah berhasil
+    form.classList.add("hidden");
+
+    // Tampilkan kode akses kepada mahasiswa
+    showNotification(
+      `Pengajuan berhasil dikirim. Simpan kode akses berikut untuk memeriksa status pengajuan: ${accessCode}`,
+      "success",
+      0,
+    );
+
+    notification.classList.remove("max-w-sm");
+    notification.classList.add("max-w-lg");
+
+    notificationMessage.classList.add("break-all");
+
+    notification.scrollIntoView({
+      behavior: "smooth",
+      block: "center",
+    });
   } catch (error) {
-    console.error("Gagal menyimpan pengajuan:", error);
+    console.error("Gagal mengirim pengajuan:", error);
 
-    let message = "Pengajuan gagal disimpan. Silakan coba kembali.";
+    let message = "Terjadi kesalahan saat mengirim pengajuan.";
 
     if (error.code === "permission-denied") {
-      message = "Akses ditolak Firestore. Periksa kembali Firestore Rules.";
+      message =
+        "Pengajuan tidak dapat dikirim karena aturan akses Firestore menolak permintaan.";
     } else if (error.code === "unavailable") {
-      message = "Koneksi ke Firebase bermasalah. Periksa jaringan internet.";
+      message =
+        "Layanan Firebase sedang tidak tersedia. Periksa koneksi internet.";
+    } else if (error.message) {
+      message = error.message;
     }
 
-    showNotification(message, "error");
+    showNotification(message);
 
-    if (submitButton) {
-      submitButton.disabled = false;
-      submitButton.textContent = originalButtonText || "Kirim Pengajuan";
+    submitButton.disabled = false;
 
-      submitButton.classList.remove("opacity-60", "cursor-not-allowed");
-    }
+    submitButton.textContent = "Periksa Data Pengajuan";
   }
 });
 
 // ==========================================
-// INITIALIZATION
+// EVENT PERUBAHAN MATA KULIAH
 // ==========================================
 
-async function initializeForm() {
-  console.log("SIPJUT: Memulai halaman pengajuan.");
+courseSelect.addEventListener("change", async () => {
+  await loadClasses(courseSelect.value);
+});
 
-  setSelectMessage(classSelect, "Pilih mata kuliah terlebih dahulu");
+// ==========================================
+// INISIALISASI APLIKASI
+// ==========================================
+
+async function initializeSubmissionForm() {
+  // Sembunyikan tombol hapus saat halaman pertama kali dibuka
+  updateMemberNumbers();
 
   await Promise.all([loadCourses(), loadPeriods()]);
 
-  updateMemberNumbers();
+  classSelect.innerHTML = `
+    <option value="">Pilih kelas</option>
+  `;
 
-  console.log("SIPJUT: Halaman pengajuan siap.");
+  classSelect.disabled = false;
 }
 
-initializeForm();
+// ==========================================
+// CEK STATUS AUTH
+// ==========================================
+
+onAuthStateChanged(auth, () => {
+  // Form pengajuan mahasiswa tetap dapat digunakan
+  // tanpa login. Tidak ada autentikasi mahasiswa.
+  initializeSubmissionForm();
+});

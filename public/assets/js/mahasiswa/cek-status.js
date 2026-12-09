@@ -3,6 +3,8 @@ import { db } from "../config/firebase.js";
 import {
   doc,
   getDoc,
+  updateDoc,
+  serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 // ======================================================
@@ -36,10 +38,38 @@ const resultMembers = document.getElementById("result-members");
 const resultTitles = document.getElementById("result-titles");
 
 // ======================================================
+// DOM MODAL EDITOR
+// ======================================================
+
+const titleEditorModal = document.getElementById("title-editor-modal");
+const titleEditorForm = document.getElementById("title-editor-form");
+const titleEditorHeading = document.getElementById("title-editor-heading");
+
+const titleEditorInformation = document.getElementById(
+  "title-editor-information",
+);
+
+const titleEditorError = document.getElementById("title-editor-error");
+const saveTitleEditorButton = document.getElementById("save-title-editor");
+
+const closeTitleEditorButton = document.getElementById("close-title-editor");
+const cancelTitleEditorButton = document.getElementById("cancel-title-editor");
+
+const editTitleName = document.getElementById("edit-title-name");
+const editTitleDescription = document.getElementById("edit-title-description");
+
+const editTitleTechnologies = document.getElementById(
+  "edit-title-technologies",
+);
+
+// ======================================================
 // STATE
 // ======================================================
 
 let currentAccessCode = "";
+let currentSubmission = null;
+let editingTitleIndex = null;
+let isSavingTitle = false;
 
 // ======================================================
 // INITIALIZATION
@@ -54,7 +84,7 @@ if (currentYearElement) {
 refreshIcons();
 
 // ======================================================
-// SUBMIT FORM
+// SUBMIT FORM CEK STATUS
 // ======================================================
 
 checkStatusForm?.addEventListener("submit", async (event) => {
@@ -83,6 +113,31 @@ refreshResultButton?.addEventListener("click", async () => {
 });
 
 // ======================================================
+// EVENT EDIT / GANTI JUDUL
+// ======================================================
+
+resultTitles?.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-edit-title-index]");
+
+  if (!button || !currentSubmission) return;
+
+  const index = Number(button.dataset.editTitleIndex);
+
+  openTitleEditor(index);
+});
+
+closeTitleEditorButton?.addEventListener("click", closeTitleEditor);
+cancelTitleEditorButton?.addEventListener("click", closeTitleEditor);
+
+titleEditorModal?.addEventListener("click", (event) => {
+  if (event.target === titleEditorModal) {
+    closeTitleEditor();
+  }
+});
+
+titleEditorForm?.addEventListener("submit", saveEditedTitle);
+
+// ======================================================
 // CHECK SUBMISSION STATUS
 // ======================================================
 
@@ -91,16 +146,13 @@ async function checkSubmissionStatus(accessCode) {
   hideError();
 
   try {
-    // Validasi format kode akses.
     if (!/^[A-Za-z0-9_-]{43}$/.test(accessCode)) {
       throw new Error(
         "Format kode akses tidak valid. Pastikan kode yang dimasukkan benar.",
       );
     }
 
-    // Kode akses digunakan sebagai ID dokumen.
     const submissionRef = doc(db, "submissions", accessCode);
-
     const submissionSnapshot = await getDoc(submissionRef);
 
     if (!submissionSnapshot.exists()) {
@@ -117,6 +169,8 @@ async function checkSubmissionStatus(accessCode) {
       members: Array.isArray(data.members) ? data.members : [],
       titles: Array.isArray(data.titles) ? data.titles : [],
     };
+
+    currentSubmission = submission;
 
     renderSubmission(submission);
 
@@ -159,7 +213,6 @@ function calculateSubmissionStatus(titles) {
     return "pending";
   }
 
-  // Disetujui jika ada judul yang ditetapkan sebagai final.
   if (titles.some((title) => title.is_final === true)) {
     return "approved";
   }
@@ -168,7 +221,6 @@ function calculateSubmissionStatus(titles) {
     (title) => title.verification_status || "pending",
   );
 
-  // Ditolak jika semua alternatif judul ditolak.
   if (statuses.every((status) => status === "rejected")) {
     return "rejected";
   }
@@ -196,7 +248,6 @@ function renderSubmission(data) {
   const submissionStatus = calculateSubmissionStatus(data.titles);
 
   setText(resultGroupName, data.group_name || "-");
-
   setHTML(resultSubmissionStatus, getStatusBadge(submissionStatus));
 
   setText(resultCourse, course.course_name || "-");
@@ -208,7 +259,6 @@ function renderSubmission(data) {
   setText(resultPeriod, period.period_name || "-");
 
   const startDate = period.start_date ? formatDate(period.start_date) : "-";
-
   const endDate = period.end_date ? formatDate(period.end_date) : "-";
 
   setText(resultPeriodDate, `${startDate} - ${endDate}`);
@@ -227,7 +277,7 @@ function renderSubmission(data) {
 }
 
 // ======================================================
-// STATUS BADGE
+// STATUS BADGE PENGAJUAN
 // ======================================================
 
 function getStatusBadge(status) {
@@ -237,25 +287,21 @@ function getStatusBadge(status) {
       icon: "clock",
       className: "bg-amber-50 text-amber-700 ring-amber-600/20",
     },
-
     reviewing: {
       label: "Sedang Ditinjau",
       icon: "search",
       className: "bg-blue-50 text-blue-700 ring-blue-600/20",
     },
-
     revision: {
       label: "Perlu Revisi",
       icon: "file-pen-line",
       className: "bg-orange-50 text-orange-700 ring-orange-600/20",
     },
-
     approved: {
       label: "Disetujui",
       icon: "check-circle-2",
       className: "bg-emerald-50 text-emerald-700 ring-emerald-600/20",
     },
-
     rejected: {
       label: "Ditolak",
       icon: "x-circle",
@@ -288,25 +334,21 @@ function getTitleStatusBadge(status) {
       icon: "clock",
       className: "bg-amber-50 text-amber-700 ring-amber-600/20",
     },
-
     reviewing: {
       label: "Ditinjau",
       icon: "search",
       className: "bg-blue-50 text-blue-700 ring-blue-600/20",
     },
-
     revision: {
       label: "Revisi",
       icon: "file-pen-line",
       className: "bg-orange-50 text-orange-700 ring-orange-600/20",
     },
-
     approved: {
       label: "Disetujui",
       icon: "check-circle-2",
       className: "bg-emerald-50 text-emerald-700 ring-emerald-600/20",
     },
-
     rejected: {
       label: "Ditolak",
       icon: "x-circle",
@@ -321,8 +363,8 @@ function getTitleStatusBadge(status) {
   };
 
   return `
-    <span class="inline-flex shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[10px] font-semibold leading-none ring-1 ring-inset sm:px-3 sm:text-xs ${item.className}">
-      <i data-lucide="${item.icon}" class="h-3 w-3 shrink-0"></i>
+    <span class="title-status ring-1 ring-inset ${item.className}">
+      <i data-lucide="${item.icon}" class="mr-1 h-3 w-3 shrink-0"></i>
       <span>${item.label}</span>
     </span>
   `;
@@ -352,7 +394,6 @@ function renderMembers(members) {
 
       return `
         <tr class="hover:bg-slate-50">
-
           <td class="px-5 py-4 text-xs text-slate-400">
             ${index + 1}
           </td>
@@ -373,22 +414,25 @@ function renderMembers(members) {
             ${
               isLeader
                 ? `
-                  <span class="whitespace-nowrap rounded-full bg-blue-50 px-3 py-1 text-[10px] font-semibold text-blue-700">
-                    Ketua
+                  <span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-blue-50 px-3 py-1.5 text-[10px] font-semibold text-blue-700">
+                    <i data-lucide="crown" class="h-3.5 w-3.5"></i>
+                    Ketua Kelompok
                   </span>
                 `
                 : `
-                  <span class="whitespace-nowrap rounded-full bg-slate-100 px-3 py-1 text-[10px] font-semibold text-slate-600">
-                    Anggota
+                  <span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-slate-100 px-3 py-1.5 text-[10px] font-semibold text-slate-600">
+                    <i data-lucide="user-round" class="h-3.5 w-3.5"></i>
+                    Anggota Kelompok
                   </span>
                 `
             }
           </td>
-
         </tr>
       `;
     })
     .join("");
+
+  refreshIcons();
 }
 
 // ======================================================
@@ -410,35 +454,56 @@ function renderTitles(titles) {
   resultTitles.innerHTML = titles
     .map((title, index) => {
       const isFinal = title.is_final === true;
+      const status = title.verification_status || "pending";
+
+      const canEdit = !isFinal && status === "revision";
+      const canReplace = !isFinal && status === "rejected";
+
+      let actionButton = "";
+
+      if (canEdit) {
+        actionButton = `
+          <button
+            type="button"
+            data-edit-title-index="${index}"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-orange-50 px-4 py-3 text-xs font-semibold text-orange-700 transition hover:bg-orange-100 sm:w-auto"
+          >
+            <i data-lucide="file-pen-line" class="h-4 w-4"></i>
+            Edit Judul
+          </button>
+        `;
+      } else if (canReplace) {
+        actionButton = `
+          <button
+            type="button"
+            data-edit-title-index="${index}"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-red-50 px-4 py-3 text-xs font-semibold text-red-700 transition hover:bg-red-100 sm:w-auto"
+          >
+            <i data-lucide="replace" class="h-4 w-4"></i>
+            Ganti Judul
+          </button>
+        `;
+      }
 
       return `
-        <article
-          class="status-card overflow-hidden rounded-2xl border ${
+        <article class="status-card overflow-hidden rounded-2xl border ${
+          isFinal
+            ? "border-emerald-200 bg-emerald-50/20"
+            : "border-slate-200 bg-white"
+        } shadow-sm">
+
+          <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 border-b ${
             isFinal
-              ? "border-emerald-200 bg-emerald-50/20"
-              : "border-slate-200 bg-white"
-          } shadow-sm"
-        >
+              ? "border-emerald-100 bg-emerald-50/70"
+              : "border-slate-100 bg-slate-50/70"
+          } px-3 py-4 sm:gap-3 sm:px-5">
 
-          <!-- HEADER KARTU -->
-          <div
-            class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 border-b ${
-              isFinal
-                ? "border-emerald-100 bg-emerald-50/70"
-                : "border-slate-100 bg-slate-50/70"
-            } px-3 py-4 sm:gap-3 sm:px-5"
-          >
-
-            <!-- IDENTITAS ALTERNATIF -->
             <div class="flex min-w-0 items-center gap-2 sm:gap-3">
-
-              <div
-                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
-                  isFinal
-                    ? "bg-emerald-100 text-emerald-700"
-                    : "bg-blue-100 text-blue-700"
-                }"
-              >
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
+                isFinal
+                  ? "bg-emerald-100 text-emerald-700"
+                  : "bg-blue-100 text-blue-700"
+              }">
                 <i data-lucide="file-text" class="h-4 w-4"></i>
               </div>
 
@@ -446,76 +511,52 @@ function renderTitles(titles) {
                 <p class="text-[9px] font-semibold uppercase tracking-wide text-slate-400 sm:text-[10px]">
                   Alternatif Judul
                 </p>
-
                 <p class="truncate text-xs font-bold text-slate-800 sm:text-sm">
                   Pilihan ${index + 1}
                 </p>
               </div>
-
             </div>
 
-            <!-- BADGE STATUS -->
             <div class="flex min-w-0 shrink-0 items-center justify-end gap-1 sm:gap-2">
-
-              ${getTitleStatusBadge(title.verification_status || "pending")}
+              ${getTitleStatusBadge(status)}
 
               ${
                 isFinal
                   ? `
                     <span class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-emerald-600 px-2 py-1.5 text-[9px] font-semibold leading-none text-white sm:px-3 sm:text-[11px]">
-                      <i data-lucide="award" class="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5"></i>
+                      <i data-lucide="award" class="h-3 w-3 shrink-0"></i>
                       <span>Final</span>
                     </span>
                   `
                   : ""
               }
-
             </div>
-
           </div>
 
-          <!-- DETAIL KARTU -->
           <div class="space-y-4 p-4 sm:p-5">
-
-            <!-- NAMA JUDUL -->
             <div>
               <p class="mb-2 text-[10px] font-semibold uppercase tracking-wide text-slate-400">
                 Nama Judul
               </p>
-
               <h5 class="break-words text-sm font-bold leading-relaxed text-slate-800">
                 ${escapeHTML(title.title_name || "-")}
               </h5>
             </div>
 
-            ${renderDetailField("Deskripsi", title.description)}
-
-            ${renderDetailField("Latar Belakang", title.background)}
-
-            ${renderDetailField("Tujuan", title.objectives)}
-
+            ${renderDetailField("Gambaran Singkat", title.description)}
             ${renderTechnologies(title.technologies)}
 
             ${
               title.admin_notes
                 ? `
                   <div class="rounded-xl border border-orange-200 bg-orange-50 p-4">
-
                     <div class="flex items-center gap-2">
-                      <i
-                        data-lucide="message-square-text"
-                        class="h-4 w-4 shrink-0 text-orange-600"
-                      ></i>
-
-                      <p class="text-xs font-bold text-orange-800">
-                        Catatan Admin
-                      </p>
+                      <i data-lucide="message-square-text" class="h-4 w-4 shrink-0 text-orange-600"></i>
+                      <p class="text-xs font-bold text-orange-800">Catatan Admin</p>
                     </div>
-
                     <p class="mt-2 whitespace-pre-line break-words text-xs leading-6 text-orange-800">
                       ${escapeHTML(title.admin_notes)}
                     </p>
-
                   </div>
                 `
                 : ""
@@ -523,21 +564,23 @@ function renderTitles(titles) {
 
             ${renderTitleHistory(title.status_history)}
 
-            <!-- JUMLAH REVISI -->
             <div class="flex items-center justify-between gap-3 border-t border-slate-100 pt-3">
-
-              <span class="text-xs text-slate-500">
-                Jumlah revisi
-              </span>
-
+              <span class="text-xs text-slate-500">Jumlah revisi</span>
               <span class="shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
                 ${Number(title.revision_count) || 0} kali
               </span>
-
             </div>
 
+            ${
+              actionButton
+                ? `
+                  <div class="border-t border-slate-100 pt-4">
+                    ${actionButton}
+                  </div>
+                `
+                : ""
+            }
           </div>
-
         </article>
       `;
     })
@@ -557,15 +600,12 @@ function renderDetailField(label, value) {
 
   return `
     <div class="rounded-xl border border-slate-100 p-4">
-
       <p class="mb-2 text-[10px] font-semibold uppercase tracking-wide text-slate-400">
         ${escapeHTML(label)}
       </p>
-
       <p class="whitespace-pre-line break-words text-xs leading-6 text-slate-700">
         ${escapeHTML(value)}
       </p>
-
     </div>
   `;
 }
@@ -588,11 +628,9 @@ function renderTechnologies(values) {
 
   return `
     <div class="rounded-xl border border-slate-100 p-4">
-
       <p class="mb-3 text-[10px] font-semibold uppercase tracking-wide text-slate-400">
         Teknologi yang Digunakan
       </p>
-
       <div class="flex flex-wrap gap-2">
         ${technologies
           .map(
@@ -604,7 +642,6 @@ function renderTechnologies(values) {
           )
           .join("")}
       </div>
-
     </div>
   `;
 }
@@ -620,35 +657,22 @@ function renderTitleHistory(history) {
 
   return `
     <div class="border-t border-slate-100 pt-4">
-
       <div class="mb-3 flex items-center gap-2">
         <i data-lucide="history" class="h-4 w-4 text-blue-600"></i>
-
-        <p class="text-xs font-bold text-slate-800">
-          Riwayat Pemeriksaan
-        </p>
+        <p class="text-xs font-bold text-slate-800">Riwayat Pemeriksaan</p>
       </div>
 
       <div class="space-y-3">
-
         ${history
           .slice()
           .reverse()
           .map(
             (item) => `
               <div class="rounded-xl border border-slate-100 bg-slate-50 p-4">
-
                 <div class="flex flex-wrap items-center gap-2">
-
                   ${getTitleStatusBadge(item.from_status)}
-
-                  <i
-                    data-lucide="arrow-right"
-                    class="h-3.5 w-3.5 shrink-0 text-slate-400"
-                  ></i>
-
+                  <i data-lucide="arrow-right" class="h-3.5 w-3.5 shrink-0 text-slate-400"></i>
                   ${getTitleStatusBadge(item.to_status)}
-
                 </div>
 
                 ${
@@ -664,16 +688,242 @@ function renderTitleHistory(history) {
                 <p class="mt-3 text-[10px] text-slate-400">
                   ${formatDateTime(item.changed_at)}
                 </p>
-
               </div>
             `,
           )
           .join("")}
-
       </div>
-
     </div>
   `;
+}
+
+// ======================================================
+// BUKA EDITOR JUDUL
+// ======================================================
+
+function openTitleEditor(index) {
+  if (!currentSubmission) return;
+
+  const title = currentSubmission.titles[index];
+
+  if (!title) return;
+
+  const status = title.verification_status || "pending";
+
+  if (title.is_final === true || !["revision", "rejected"].includes(status)) {
+    alert("Judul ini tidak dapat diedit.");
+    return;
+  }
+
+  editingTitleIndex = index;
+
+  const isRejected = status === "rejected";
+
+  titleEditorHeading.textContent = isRejected
+    ? "Ganti Judul yang Ditolak"
+    : "Edit Judul yang Perlu Revisi";
+
+  titleEditorInformation.textContent = isRejected
+    ? `Alternatif ${index + 1} sebelumnya ditolak. Masukkan judul pengganti beserta gambaran singkatnya. Judul baru akan menggunakan posisi alternatif yang sama dan diperiksa kembali oleh admin.`
+    : `Alternatif ${index + 1} memerlukan revisi. Perbaiki judul dan gambaran singkat sesuai catatan admin, kemudian kirim kembali untuk diperiksa.`;
+
+  editTitleName.value = title.title_name || "";
+  editTitleDescription.value = title.description || "";
+
+  const technologies = Array.isArray(title.technologies)
+    ? title.technologies.join(", ")
+    : title.technologies || "";
+
+  editTitleTechnologies.value = technologies;
+
+  titleEditorError.classList.add("hidden");
+  titleEditorError.textContent = "";
+
+  titleEditorModal.classList.remove("hidden");
+  titleEditorModal.classList.add("flex");
+
+  document.body.classList.add("overflow-hidden");
+
+  refreshIcons();
+}
+
+// ======================================================
+// TUTUP EDITOR
+// ======================================================
+
+function closeTitleEditor() {
+  if (isSavingTitle) return;
+
+  titleEditorModal?.classList.add("hidden");
+  titleEditorModal?.classList.remove("flex");
+
+  document.body.classList.remove("overflow-hidden");
+
+  titleEditorForm?.reset();
+
+  editingTitleIndex = null;
+
+  titleEditorError?.classList.add("hidden");
+}
+
+// ======================================================
+// SIMPAN EDIT / PENGGANTIAN JUDUL
+// ======================================================
+
+async function saveEditedTitle(event) {
+  event.preventDefault();
+
+  if (isSavingTitle || !currentSubmission || editingTitleIndex === null) {
+    return;
+  }
+
+  const oldTitle = currentSubmission.titles[editingTitleIndex];
+
+  if (!oldTitle) return;
+
+  const oldStatus = oldTitle.verification_status || "pending";
+
+  if (
+    oldTitle.is_final === true ||
+    !["revision", "rejected"].includes(oldStatus)
+  ) {
+    showTitleEditorError(
+      "Judul ini sudah tidak dapat diedit. Silakan periksa kembali status pengajuan.",
+    );
+    return;
+  }
+
+  const titleName = editTitleName.value.trim();
+  const description = editTitleDescription.value.trim();
+
+  const technologies = editTitleTechnologies.value
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
+
+  if (!titleName || !description) {
+    showTitleEditorError("Nama judul dan gambaran singkat wajib diisi.");
+    return;
+  }
+
+  if (titleName.length < 5) {
+    showTitleEditorError("Nama judul minimal terdiri dari 5 karakter.");
+    return;
+  }
+
+  if (technologies.length === 0) {
+    showTitleEditorError("Masukkan minimal satu teknologi yang digunakan.");
+    return;
+  }
+
+  setSavingTitle(true);
+
+  try {
+    const updatedTitles = currentSubmission.titles.map((title, index) => {
+      if (index !== editingTitleIndex) {
+        return title;
+      }
+
+      return {
+        ...title,
+
+        title_name: titleName,
+        description: description,
+
+        // Mempertahankan struktur dokumen Firestore sebelumnya.
+        background: "",
+        objectives: "",
+
+        technologies: technologies,
+
+        verification_status: "pending",
+        admin_notes: "",
+
+        revision_count:
+          (Number(title.revision_count) || 0) +
+          (oldStatus === "revision" ? 1 : 0),
+
+        is_final: false,
+      };
+    });
+
+    if (updatedTitles.length !== 3) {
+      throw new Error(
+        "Jumlah alternatif judul tidak valid. Pengajuan harus memiliki tepat 3 alternatif.",
+      );
+    }
+
+    const newSubmissionStatus = calculateSubmissionStatus(updatedTitles);
+
+    const submissionRef = doc(db, "submissions", currentAccessCode);
+
+    await updateDoc(submissionRef, {
+      titles: updatedTitles,
+      submission_status: newSubmissionStatus,
+      updated_at: serverTimestamp(),
+    });
+
+    closeTitleEditor();
+
+    await checkSubmissionStatus(currentAccessCode);
+
+    alert(
+      oldStatus === "rejected"
+        ? "Judul pengganti berhasil dikirim. Silakan menunggu pemeriksaan admin."
+        : "Perbaikan judul berhasil dikirim. Silakan menunggu pemeriksaan admin.",
+    );
+  } catch (error) {
+    console.error("Gagal menyimpan judul:", error);
+
+    let message =
+      error.message || "Terjadi kesalahan ketika menyimpan perubahan judul.";
+
+    if (error.code === "permission-denied") {
+      message =
+        "Perubahan ditolak oleh Firestore Rules. Pastikan aturan izin pengeditan mahasiswa sudah diperbarui dan di-deploy.";
+    } else if (error.code === "unavailable") {
+      message = "Koneksi Firebase bermasalah. Periksa koneksi internet Anda.";
+    }
+
+    showTitleEditorError(message);
+  } finally {
+    setSavingTitle(false);
+  }
+}
+
+// ======================================================
+// ERROR EDITOR
+// ======================================================
+
+function showTitleEditorError(message) {
+  if (!titleEditorError) return;
+
+  titleEditorError.textContent = message;
+  titleEditorError.classList.remove("hidden");
+}
+
+// ======================================================
+// STATUS TOMBOL SIMPAN
+// ======================================================
+
+function setSavingTitle(isSaving) {
+  isSavingTitle = isSaving;
+
+  if (!saveTitleEditorButton) return;
+
+  saveTitleEditorButton.disabled = isSaving;
+
+  saveTitleEditorButton.innerHTML = isSaving
+    ? `
+      <i data-lucide="loader-circle" class="h-4 w-4 animate-spin"></i>
+      Menyimpan...
+    `
+    : `
+      <i data-lucide="save" class="h-4 w-4"></i>
+      Simpan Perubahan
+    `;
+
+  refreshIcons();
 }
 
 // ======================================================
@@ -704,7 +954,7 @@ function setLoading(isLoading) {
 }
 
 // ======================================================
-// ERROR
+// ERROR FORM
 // ======================================================
 
 function showError(message) {

@@ -4,7 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#2563eb" />
-
     <title>Cek Status Pengajuan - SIPJUT</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
@@ -12,7 +11,6 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
@@ -24,12 +22,8 @@
       tailwind.config = {
         theme: {
           extend: {
-            fontFamily: {
-              poppins: ["Poppins", "sans-serif"],
-            },
-            colors: {
-              primary: "#2563eb",
-            },
+            fontFamily: { poppins: ["Poppins", "sans-serif"] },
+            colors: { primary: "#2563eb" },
           },
         },
       };
@@ -49,7 +43,6 @@
         overflow-x: hidden;
       }
 
-      /* Sama seperti halaman beranda */
       .hero-pattern {
         background-image: radial-gradient(#bfdbfe 1px, transparent 1px);
         background-size: 24px 24px;
@@ -63,7 +56,6 @@
         color: #2563eb;
       }
 
-      /* Bagian atas memenuhi layar (dikurangi tinggi navbar 76px) */
       .hero {
         min-height: calc(88vh - 76px);
         min-height: calc(88svh - 76px);
@@ -79,7 +71,7 @@
           transform: translateY(14px);
         }
         to {
-          opacity: 1;   
+          opacity: 1;
           transform: translateY(0);
         }
       }
@@ -88,12 +80,12 @@
         .status-card {
           animation: none;
         }
+
         html {
           scroll-behavior: auto;
         }
       }
 
-      /* Tabel */
       .table-wrapper {
         width: 100%;
         overflow-x: auto;
@@ -117,7 +109,6 @@
         background-color: #f8fafc;
       }
 
-      /* Elemen yang dibuat oleh JavaScript */
       .title-status {
         display: inline-flex;
         flex-shrink: 0;
@@ -195,7 +186,6 @@
       <div
         class="mx-auto flex h-[76px] w-full max-w-none items-center justify-between px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20"
       >
-        <!-- LOGO -->
         <a href="/" class="flex items-center gap-3">
           <div
             class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-lg font-bold text-white"
@@ -213,7 +203,6 @@
           </div>
         </a>
 
-        <!-- DESKTOP NAVIGATION -->
         <nav class="hidden items-center gap-8 md:flex">
           <a href="/" class="nav-link text-sm font-medium text-slate-600">
             Beranda
@@ -238,7 +227,6 @@
           </a>
         </nav>
 
-        <!-- DESKTOP BUTTON -->
         <div class="hidden items-center gap-3 md:flex">
           <a
             href="cek-status.html"
@@ -256,9 +244,9 @@
           </a>
         </div>
 
-        <!-- MOBILE BUTTON -->
         <button
           id="mobile-menu-button"
+          type="button"
           class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 md:hidden"
           aria-label="Buka menu"
           aria-expanded="false"
@@ -278,7 +266,6 @@
         </button>
       </div>
 
-      <!-- MOBILE NAVIGATION -->
       <div
         id="mobile-menu"
         class="hidden border-t border-slate-100 bg-white px-5 py-4 md:hidden"
@@ -326,9 +313,8 @@
       </div>
     </header>
 
-    <!-- MAIN -->
     <main class="w-full">
-      <!-- HERO: HEADING + ACCESS FORM (memenuhi layar) -->
+      <!-- HERO -->
       <section
         data-aos="fade-up"
         data-aos-duration="900"
@@ -339,7 +325,6 @@
         <div
           class="relative grid w-full grid-cols-1 items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-2 lg:gap-12 lg:px-12 lg:py-16 xl:px-16 2xl:px-20"
         >
-          <!-- PAGE HEADING -->
           <div class="text-center lg:text-left">
             <div
               class="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-600/20 sm:h-16 sm:w-16 lg:mx-0"
@@ -359,8 +344,7 @@
             <h2
               class="max-w-2xl text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl"
             >
-              Cek Status
-              <span class="text-blue-600">Pengajuan Judul</span>
+              Cek Status <span class="text-blue-600">Pengajuan Judul</span>
             </h2>
 
             <p
@@ -451,7 +435,6 @@
                 </button>
               </form>
 
-              <!-- INITIAL INFO -->
               <div
                 id="initial-info"
                 class="mt-6 flex items-center justify-center gap-2 border-t border-slate-100 pt-5 text-slate-400"
@@ -471,7 +454,6 @@
         id="result-section"
         class="hidden px-5 pb-16 pt-14 sm:px-8 lg:px-12 xl:px-16 2xl:px-20"
       >
-        <!-- RESULT HEADING -->
         <div
           class="result-heading mb-6 flex flex-wrap items-end justify-between gap-4"
         >
@@ -523,7 +505,6 @@
             </div>
           </div>
 
-          <!-- INFORMATION GRID -->
           <div
             class="result-information grid grid-cols-1 gap-x-8 gap-y-6 p-5 sm:grid-cols-2 sm:p-6 lg:grid-cols-4 lg:gap-x-10 lg:p-8"
           >
@@ -533,12 +514,14 @@
               >
                 Mata Kuliah
               </p>
+
               <p
                 id="result-course"
                 class="mt-2 break-words text-sm font-semibold text-slate-800"
               >
                 -
               </p>
+
               <p id="result-course-code" class="mt-1 text-xs text-slate-400">
                 -
               </p>
@@ -550,12 +533,14 @@
               >
                 Kelas
               </p>
+
               <p
                 id="result-class"
                 class="mt-2 break-words text-sm font-semibold text-slate-800"
               >
                 -
               </p>
+
               <p id="result-academic-year" class="mt-1 text-xs text-slate-400">
                 -
               </p>
@@ -567,12 +552,14 @@
               >
                 Periode Pengajuan
               </p>
+
               <p
                 id="result-period"
                 class="mt-2 break-words text-sm font-semibold text-slate-800"
               >
                 -
               </p>
+
               <p id="result-period-date" class="mt-1 text-xs text-slate-400">
                 -
               </p>
@@ -584,12 +571,14 @@
               >
                 Tanggal Pengajuan
               </p>
+
               <p
                 id="result-submitted-at"
                 class="mt-2 break-words text-sm font-semibold text-slate-800"
               >
                 -
               </p>
+
               <p id="result-updated-at" class="mt-1 text-xs text-slate-400">
                 -
               </p>
@@ -613,6 +602,7 @@
                 <h4 class="text-sm font-bold text-slate-900 sm:text-base">
                   Anggota Kelompok
                 </h4>
+
                 <p class="text-xs text-slate-500">
                   Data mahasiswa dalam kelompok
                 </p>
@@ -675,16 +665,163 @@
 
             <div>
               <p class="text-sm font-semibold text-blue-800">Informasi</p>
+
               <p class="mt-1 text-xs leading-6 text-blue-700 sm:text-sm">
-                Status pengajuan akan berubah mengikuti hasil pemeriksaan admin.
-                Jika judul memerlukan revisi, perhatikan catatan admin pada
-                alternatif judul terkait.
+                Jika judul memerlukan revisi, gunakan tombol Edit Judul dan
+                perhatikan catatan admin. Jika judul ditolak, gunakan tombol
+                Ganti Judul untuk mengajukan judul pengganti. Judul yang sedang
+                ditinjau atau disetujui tidak dapat diubah.
               </p>
             </div>
           </div>
         </div>
       </section>
     </main>
+
+    <!-- MODAL EDIT / GANTI JUDUL -->
+    <div
+      id="title-editor-modal"
+      class="fixed inset-0 z-[100] hidden items-center justify-center overflow-y-auto bg-slate-900/60 p-4 backdrop-blur-sm"
+    >
+      <div
+        class="my-auto w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl"
+      >
+        <!-- MODAL HEADER -->
+        <div
+          class="flex items-center justify-between gap-4 border-b border-slate-100 px-5 py-4 sm:px-6"
+        >
+          <div>
+            <p
+              class="text-xs font-semibold uppercase tracking-wider text-blue-600"
+            >
+              Pengelolaan Alternatif Judul
+            </p>
+
+            <h3
+              id="title-editor-heading"
+              class="mt-1 text-lg font-bold text-slate-900"
+            >
+              Edit Judul
+            </h3>
+          </div>
+
+          <button
+            type="button"
+            id="close-title-editor"
+            class="flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+            aria-label="Tutup"
+          >
+            <i data-lucide="x" class="h-5 w-5"></i>
+          </button>
+        </div>
+
+        <!-- MODAL FORM -->
+        <form id="title-editor-form" class="space-y-5 p-5 sm:p-6">
+          <div
+            id="title-editor-information"
+            class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-xs leading-6 text-blue-800"
+          ></div>
+
+          <!-- NAMA JUDUL -->
+          <div>
+            <label
+              for="edit-title-name"
+              class="mb-2 block text-sm font-semibold text-slate-700"
+            >
+              Nama Judul
+            </label>
+
+            <input
+              id="edit-title-name"
+              name="title_name"
+              type="text"
+              maxlength="200"
+              required
+              class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+              placeholder="Masukkan judul tugas besar"
+            />
+          </div>
+
+          <!-- GAMBARAN SINGKAT -->
+          <div>
+            <label
+              for="edit-title-description"
+              class="mb-2 block text-sm font-semibold text-slate-700"
+            >
+              Gambaran Singkat
+            </label>
+
+            <textarea
+              id="edit-title-description"
+              name="description"
+              rows="5"
+              maxlength="3000"
+              required
+              class="w-full resize-y rounded-xl border border-slate-200 px-4 py-3 text-sm leading-6 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+              placeholder="Jelaskan gambaran singkat mengenai judul tugas besar, permasalahan yang ingin diselesaikan, tujuan, serta gambaran solusi yang akan dibuat."
+            ></textarea>
+
+            <p class="mt-1.5 text-xs leading-5 text-slate-400">
+              Tuliskan gambaran umum mengenai ide, permasalahan, tujuan, dan
+              solusi dari tugas besar yang diajukan.
+            </p>
+          </div>
+
+          <!-- TEKNOLOGI -->
+          <div>
+            <label
+              for="edit-title-technologies"
+              class="mb-2 block text-sm font-semibold text-slate-700"
+            >
+              Teknologi yang Digunakan
+            </label>
+
+            <textarea
+              id="edit-title-technologies"
+              name="technologies"
+              rows="2"
+              maxlength="1000"
+              required
+              class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+              placeholder="Contoh: HTML, CSS, JavaScript, Firebase"
+            ></textarea>
+
+            <p class="mt-1.5 text-xs text-slate-400">
+              Pisahkan setiap teknologi menggunakan koma.
+            </p>
+          </div>
+
+          <!-- ERROR -->
+          <div
+            id="title-editor-error"
+            class="hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs leading-6 text-red-700"
+            role="alert"
+          ></div>
+
+          <!-- MODAL BUTTONS -->
+          <div
+            class="flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:justify-end"
+          >
+            <button
+              type="button"
+              id="cancel-title-editor"
+              class="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+            >
+              Batal
+            </button>
+
+            <button
+              type="submit"
+              id="save-title-editor"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <i data-lucide="save" class="h-4 w-4"></i>
+              Simpan Perubahan
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
 
     <!-- FOOTER -->
     <footer class="border-t border-slate-200 bg-slate-50">
@@ -700,7 +837,6 @@
 
           <div>
             <p class="text-sm font-bold text-slate-900">SIPJUT</p>
-
             <p class="text-xs text-slate-500">
               Sistem Informasi Penyetoran Judul Tugas Besar
             </p>
@@ -714,12 +850,11 @@
       </div>
     </footer>
 
+    <!-- SCRIPTS -->
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 
-    <!-- SCRIPT HALAMAN -->
     <script type="module" src="../assets/js/mahasiswa/cek-status.js"></script>
 
-    <!-- MOBILE MENU SCRIPT -->
     <script>
       const mobileMenuButton = document.getElementById("mobile-menu-button");
       const mobileMenu = document.getElementById("mobile-menu");
@@ -736,9 +871,7 @@
           mobileMenuButton.setAttribute("aria-expanded", "false");
         });
       });
-    </script>
 
-    <script>
       document.getElementById("current-year").textContent =
         new Date().getFullYear();
 

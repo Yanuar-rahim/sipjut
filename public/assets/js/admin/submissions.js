@@ -856,7 +856,7 @@ function renderTitles(titles) {
               </div>
             </div>
 
-            ${renderDetailField("Deskripsi", title.description)}
+            ${renderDetailField("Gambaran Singkat", title.description)}
             ${renderDetailField("Latar Belakang", title.background)}
             ${renderDetailField("Tujuan", title.objectives)}
             ${renderDetailTags("Teknologi yang Digunakan", title.technologies)}
